@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { WorkOrdersService } from '../../core/services/work-orders.service';
 import { UsersService } from '../../core/services/users.service';
 import { WorkOrderDetail } from '../../core/models/work-order.models';
@@ -12,7 +12,7 @@ import { AuthService } from '../../core/services/auth.service';
 @Component({
   selector: 'app-work-order-detail',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './work-order-detail.component.html'
 })
 export class WorkOrderDetailComponent implements OnInit {

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PmSchedulesService } from '../../core/services/pm-schedules.service';
 import { AssetsService } from '../../core/services/assets.service';
 import { PmFrequency, PmSchedule } from '../../core/models/misc.models';
@@ -11,7 +11,7 @@ import { WorkOrderPriority } from '../../core/models/work-order.models';
 @Component({
   selector: 'app-pm-schedule-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './pm-schedule-list.component.html'
 })
 export class PmScheduleListComponent implements OnInit {

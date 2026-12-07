@@ -22,6 +22,6 @@ export class LanguageService {
   }
 
   get current(): string {
-    return this.translate.currentLang || localStorage.getItem(LANGUAGE_KEY) || 'ar';
+    return this.translate.currentLang() || localStorage.getItem(LANGUAGE_KEY) || 'ar';
   }
 }

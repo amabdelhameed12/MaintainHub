@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AssetsService } from '../../core/services/assets.service';
 import { WorkOrdersService } from '../../core/services/work-orders.service';
 import { PublicAssetInfo } from '../../core/models/asset.models';
@@ -10,7 +10,7 @@ import { PublicAssetInfo } from '../../core/models/asset.models';
 @Component({
   selector: 'app-report',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './report.component.html',
   styleUrl: './report.component.scss'
 })

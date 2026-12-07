@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
 import { LanguageService } from '../../core/services/language.service';
 import { RealtimeNotificationService } from '../../core/services/realtime-notification.service';
@@ -9,7 +9,7 @@ import { RealtimeNotificationService } from '../../core/services/realtime-notifi
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, TranslateModule],
+  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe],
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.scss'
 })

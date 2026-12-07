@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { WorkOrdersService } from '../../core/services/work-orders.service';
 import { AssetsService } from '../../core/services/assets.service';
 import { WorkOrderListItem, WorkOrderPriority, WorkOrderStatus, WorkOrderType } from '../../core/models/work-order.models';
@@ -11,7 +11,7 @@ import { Asset } from '../../core/models/asset.models';
 @Component({
   selector: 'app-work-order-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './work-order-list.component.html'
 })
 export class WorkOrderListComponent implements OnInit {
