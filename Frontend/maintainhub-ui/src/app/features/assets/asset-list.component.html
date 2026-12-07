@@ -1,0 +1,63 @@
+<div class="page-header">
+  <h2>{{ 'nav.assets' | translate }}</h2>
+  <button class="primary-btn" *ngIf="authService.hasAnyRole('Admin', 'Supervisor')" (click)="startAdd()">
+    {{ 'common.add' | translate }}
+  </button>
+</div>
+
+<div class="card form-card" *ngIf="showForm()">
+  <div class="form-field">
+    <label>{{ 'common.name' | translate }}</label>
+    <input [(ngModel)]="name" name="name" />
+  </div>
+  <div class="form-field">
+    <label>{{ 'asset.code' | translate }}</label>
+    <input [(ngModel)]="code" name="code" />
+  </div>
+  <div class="form-field">
+    <label>{{ 'asset.manufacturer' | translate }}</label>
+    <input [(ngModel)]="manufacturer" name="manufacturer" />
+  </div>
+  <div class="form-field">
+    <label>{{ 'asset.location' | translate }}</label>
+    <select [(ngModel)]="locationId" name="locationId">
+      <option *ngFor="let location of locations()" [ngValue]="location.id">{{ location.name }}</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label>{{ 'asset.category' | translate }}</label>
+    <select [(ngModel)]="assetCategoryId" name="assetCategoryId">
+      <option *ngFor="let category of categories()" [ngValue]="category.id">{{ category.name }}</option>
+    </select>
+  </div>
+  <div class="form-actions">
+    <button class="primary-btn" (click)="save()">{{ 'common.save' | translate }}</button>
+    <button class="secondary-btn" (click)="showForm.set(false)">{{ 'common.cancel' | translate }}</button>
+  </div>
+</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'asset.code' | translate }}</th>
+        <th>{{ 'common.name' | translate }}</th>
+        <th>{{ 'asset.location' | translate }}</th>
+        <th>{{ 'asset.category' | translate }}</th>
+        <th>{{ 'common.status' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let asset of assets()" [routerLink]="['/assets', asset.id]" class="clickable-row">
+        <td>{{ asset.code }}</td>
+        <td>{{ asset.name }}</td>
+        <td>{{ asset.locationName }}</td>
+        <td>{{ asset.categoryName }}</td>
+        <td><span [class]="statusClass(asset.status)">{{ asset.status }}</span></td>
+      </tr>
+      <tr *ngIf="assets().length === 0">
+        <td colspan="5">{{ 'common.noData' | translate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

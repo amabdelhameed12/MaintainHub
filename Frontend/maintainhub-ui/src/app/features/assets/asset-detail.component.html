@@ -1,0 +1,71 @@
+<div *ngIf="asset() as a">
+  <div class="page-header">
+    <h2>{{ a.name }}</h2>
+    <button class="secondary-btn" *ngIf="authService.hasAnyRole('Admin', 'Supervisor') && !editing()" (click)="startEdit()">
+      {{ 'common.edit' | translate }}
+    </button>
+  </div>
+
+  <div class="detail-grid">
+    <div class="card">
+      <h3>Details</h3>
+
+      <ng-container *ngIf="!editing()">
+        <p><strong>{{ 'asset.code' | translate }}:</strong> {{ a.code }}</p>
+        <p><strong>{{ 'asset.manufacturer' | translate }}:</strong> {{ a.manufacturer }}</p>
+        <p><strong>{{ 'asset.model' | translate }}:</strong> {{ a.modelNumber }}</p>
+        <p><strong>{{ 'asset.serialNumber' | translate }}:</strong> {{ a.serialNumber }}</p>
+        <p><strong>{{ 'asset.location' | translate }}:</strong> {{ a.locationName }} ({{ a.siteName }})</p>
+        <p><strong>{{ 'asset.category' | translate }}:</strong> {{ a.categoryName }}</p>
+        <p><strong>{{ 'common.status' | translate }}:</strong> {{ a.status }}</p>
+      </ng-container>
+
+      <form *ngIf="editing()" class="edit-form">
+        <div class="form-field">
+          <label>{{ 'common.name' | translate }}</label>
+          <input [(ngModel)]="editModel.name" name="name" />
+        </div>
+        <div class="form-field">
+          <label>{{ 'asset.manufacturer' | translate }}</label>
+          <input [(ngModel)]="editModel.manufacturer" name="manufacturer" />
+        </div>
+        <div class="form-field">
+          <label>{{ 'asset.model' | translate }}</label>
+          <input [(ngModel)]="editModel.modelNumber" name="modelNumber" />
+        </div>
+        <div class="form-field">
+          <label>{{ 'asset.serialNumber' | translate }}</label>
+          <input [(ngModel)]="editModel.serialNumber" name="serialNumber" />
+        </div>
+        <div class="form-field">
+          <label>{{ 'asset.location' | translate }}</label>
+          <select [(ngModel)]="editModel.locationId" name="locationId">
+            <option *ngFor="let location of locations()" [ngValue]="location.id">{{ location.name }}</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>{{ 'asset.category' | translate }}</label>
+          <select [(ngModel)]="editModel.assetCategoryId" name="assetCategoryId">
+            <option *ngFor="let category of categories()" [ngValue]="category.id">{{ category.name }}</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>{{ 'common.status' | translate }}</label>
+          <select [(ngModel)]="editModel.status" name="status">
+            <option *ngFor="let status of statuses" [ngValue]="status">{{ status }}</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="primary-btn" (click)="save()">{{ 'common.save' | translate }}</button>
+          <button type="button" class="secondary-btn" (click)="editing.set(false)">{{ 'common.cancel' | translate }}</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card qr-card">
+      <h3>{{ 'asset.qrCode' | translate }}</h3>
+      <img *ngIf="qrImageUrl()" [src]="qrImageUrl()" alt="QR code" class="qr-image" />
+      <button class="secondary-btn" (click)="downloadQr()">{{ 'asset.downloadQr' | translate }}</button>
+    </div>
+  </div>
+</div>

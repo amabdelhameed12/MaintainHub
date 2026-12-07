@@ -1,0 +1,77 @@
+<div class="page-header">
+  <h2>{{ 'nav.workOrders' | translate }}</h2>
+  <button class="primary-btn" (click)="startAdd()">{{ 'workOrder.createWorkOrder' | translate }}</button>
+</div>
+
+<div class="card filter-bar">
+  <select [(ngModel)]="statusFilter" (ngModelChange)="load()">
+    <option value="">{{ 'common.status' | translate }}: All</option>
+    <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+  </select>
+  <label class="checkbox-label">
+    <input type="checkbox" [(ngModel)]="onlyOverdue" (ngModelChange)="load()" />
+    {{ 'dashboard.overdue' | translate }}
+  </label>
+</div>
+
+<div class="card form-card" *ngIf="showForm()">
+  <div class="form-field">
+    <label>{{ 'workOrder.title' | translate }}</label>
+    <input [(ngModel)]="title" name="title" />
+  </div>
+  <div class="form-field">
+    <label>{{ 'workOrder.description' | translate }}</label>
+    <input [(ngModel)]="description" name="description" />
+  </div>
+  <div class="form-field">
+    <label>{{ 'workOrder.type' | translate }}</label>
+    <select [(ngModel)]="type" name="type">
+      <option value="Corrective">Corrective</option>
+      <option value="Preventive">Preventive</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label>{{ 'workOrder.priority' | translate }}</label>
+    <select [(ngModel)]="priority" name="priority">
+      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label>{{ 'workOrder.asset' | translate }}</label>
+    <select [(ngModel)]="assetId" name="assetId">
+      <option *ngFor="let asset of assets()" [ngValue]="asset.id">{{ asset.name }} ({{ asset.code }})</option>
+    </select>
+  </div>
+  <div class="form-actions">
+    <button class="primary-btn" (click)="save()">{{ 'common.save' | translate }}</button>
+    <button class="secondary-btn" (click)="showForm.set(false)">{{ 'common.cancel' | translate }}</button>
+  </div>
+</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'workOrder.title' | translate }}</th>
+        <th>{{ 'workOrder.asset' | translate }}</th>
+        <th>{{ 'workOrder.priority' | translate }}</th>
+        <th>{{ 'workOrder.status' | translate }}</th>
+        <th>{{ 'workOrder.assignedTo' | translate }}</th>
+        <th>{{ 'workOrder.dueDate' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items()" [routerLink]="['/work-orders', item.id]" class="clickable-row">
+        <td>{{ item.title }}</td>
+        <td>{{ item.assetName }}</td>
+        <td><span [class]="priorityClass(item.priority)">{{ item.priority }}</span></td>
+        <td>{{ item.status }}</td>
+        <td>{{ item.assignedToName || '-' }}</td>
+        <td [class.overdue-text]="item.isOverdue">{{ item.dueAtUtc | date: 'short' }}</td>
+      </tr>
+      <tr *ngIf="items().length === 0">
+        <td colspan="6">{{ 'common.noData' | translate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,105 @@
+<div *ngIf="workOrder() as wo">
+  <div class="page-header">
+    <h2>{{ wo.title }}</h2>
+    <span class="badge status-default">{{ wo.status }}</span>
+  </div>
+
+  <div class="detail-grid">
+    <div class="card">
+      <h3>Details</h3>
+      <p><strong>{{ 'workOrder.description' | translate }}:</strong> {{ wo.description }}</p>
+      <p><strong>{{ 'workOrder.asset' | translate }}:</strong> {{ wo.assetName }}</p>
+      <p><strong>{{ 'workOrder.priority' | translate }}:</strong> {{ wo.priority }}</p>
+      <p><strong>{{ 'workOrder.assignedTo' | translate }}:</strong> {{ wo.assignedToName || '-' }}</p>
+      <p><strong>{{ 'workOrder.dueDate' | translate }}:</strong> {{ wo.dueAtUtc | date: 'medium' }}</p>
+      <p *ngIf="wo.resolutionNotes"><strong>{{ 'workOrder.resolutionNotes' | translate }}:</strong> {{ wo.resolutionNotes }}</p>
+      <p *ngIf="wo.rejectionReason"><strong>{{ 'workOrder.rejectionReason' | translate }}:</strong> {{ wo.rejectionReason }}</p>
+
+      <div class="actions-row" *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">
+        <select [(ngModel)]="assigneeId">
+          <option *ngFor="let user of users()" [ngValue]="user.id">{{ user.fullName }}</option>
+        </select>
+        <button class="secondary-btn" (click)="assign()">{{ 'workOrder.assign' | translate }}</button>
+      </div>
+
+      <div class="actions-row">
+        <button class="secondary-btn" *ngIf="wo.status === 'Assigned' || wo.status === 'OnHold'" (click)="start()">
+          {{ 'workOrder.start' | translate }}
+        </button>
+        <button class="secondary-btn" *ngIf="wo.status === 'InProgress'" (click)="hold()">
+          {{ 'workOrder.hold' | translate }}
+        </button>
+        <button class="primary-btn" *ngIf="wo.status === 'InProgress'" (click)="complete()">
+          {{ 'workOrder.complete' | translate }}
+        </button>
+        <button
+          class="primary-btn"
+          *ngIf="wo.status === 'Completed' && authService.hasAnyRole('Admin', 'Supervisor')"
+          (click)="close()"
+        >
+          {{ 'workOrder.close' | translate }}
+        </button>
+        <button
+          class="secondary-btn"
+          *ngIf="(wo.status === 'New' || wo.status === 'Assigned') && authService.hasAnyRole('Admin', 'Supervisor')"
+          (click)="cancel()"
+        >
+          {{ 'workOrder.cancel' | translate }}
+        </button>
+      </div>
+
+      <div class="actions-row" *ngIf="wo.status === 'InProgress'">
+        <input [(ngModel)]="resolutionNotes" [placeholder]="'workOrder.resolutionNotes' | translate" />
+      </div>
+
+      <div
+        class="actions-row"
+        *ngIf="(wo.status === 'New' || wo.status === 'Assigned') && authService.hasAnyRole('Admin', 'Supervisor')"
+      >
+        <input [(ngModel)]="rejectionReason" [placeholder]="'workOrder.rejectionReason' | translate" />
+        <button class="secondary-btn" (click)="reject()">{{ 'workOrder.reject' | translate }}</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>{{ 'workOrder.history' | translate }}</h3>
+      <ul class="timeline">
+        <li *ngFor="let h of wo.statusHistory">
+          <strong>{{ h.toStatus }}</strong>
+          <span class="timeline-date">{{ h.changedAtUtc | date: 'short' }}</span>
+          <span *ngIf="h.changedBy"> - {{ h.changedBy }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="card">
+      <h3>{{ 'workOrder.comments' | translate }}</h3>
+      <ul class="comment-list">
+        <li *ngFor="let c of wo.comments">
+          <strong>{{ c.authorName }}</strong>
+          <span class="timeline-date">{{ c.createdAtUtc | date: 'short' }}</span>
+          <p>{{ c.body }}</p>
+        </li>
+      </ul>
+      <div class="actions-row">
+        <input [(ngModel)]="newComment" [placeholder]="'workOrder.addComment' | translate" />
+        <button class="secondary-btn" (click)="addComment()">{{ 'common.save' | translate }}</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>{{ 'workOrder.attachments' | translate }}</h3>
+      <ul class="attachment-list">
+        <li *ngFor="let a of wo.attachments">
+          <a [href]="a.url" target="_blank">{{ a.fileName }}</a>
+        </li>
+      </ul>
+      <div class="actions-row">
+        <input type="file" (change)="onFileSelected($event)" />
+        <button class="secondary-btn" (click)="uploadAttachment()">{{ 'common.add' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</div>
