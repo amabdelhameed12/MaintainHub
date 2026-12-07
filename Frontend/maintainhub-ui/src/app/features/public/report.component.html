@@ -1,0 +1,35 @@
+<div class="public-page">
+  <div class="public-card card" *ngIf="notFound()">
+    <p>Asset not found.</p>
+  </div>
+
+  <div class="public-card card" *ngIf="submitted()">
+    <h2>{{ 'public.submitted' | translate }}</h2>
+  </div>
+
+  <div class="public-card card" *ngIf="!submitted() && !notFound() && assetInfo() as info">
+    <h2>{{ 'public.reportTitle' | translate }}</h2>
+
+    <div class="asset-summary">
+      <p><strong>{{ info.assetName }}</strong> ({{ info.code }})</p>
+      <p>{{ info.locationName }} - {{ info.siteName }}</p>
+      <span class="badge status-default">{{ info.status }}</span>
+    </div>
+
+    <form (ngSubmit)="submit()">
+      <div class="form-field">
+        <label>{{ 'public.yourName' | translate }}</label>
+        <input [(ngModel)]="reporterName" name="reporterName" required />
+      </div>
+      <div class="form-field">
+        <label>{{ 'public.contact' | translate }}</label>
+        <input [(ngModel)]="reporterContact" name="reporterContact" required />
+      </div>
+      <div class="form-field">
+        <label>{{ 'public.describeIssue' | translate }}</label>
+        <textarea [(ngModel)]="description" name="description" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="primary-btn full-width">{{ 'public.submit' | translate }}</button>
+    </form>
+  </div>
+</div>

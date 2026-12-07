@@ -1,0 +1,35 @@
+.public-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: #f4f6f8;
+}
+
+.public-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 1.5rem;
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+}
+
+.asset-summary {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+
+  p {
+    margin: 0.25rem 0;
+  }
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 0.5rem;
+}

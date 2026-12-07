@@ -1,0 +1,10 @@
+<div class="scan-page">
+  <div class="scan-card card">
+    <h2>{{ 'public.scanTitle' | translate }}</h2>
+
+    <div id="qr-reader" class="qr-reader"></div>
+
+    <p *ngIf="starting">{{ 'public.startingCamera' | translate }}</p>
+    <p class="overdue-text" *ngIf="error">{{ error }}</p>
+  </div>
+</div>
