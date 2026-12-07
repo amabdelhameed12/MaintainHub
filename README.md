@@ -47,15 +47,19 @@ Frontend is Angular 18, standalone components (no NgModules), Signals for state,
 - Node.js 18+ and npm
 - SQL Server (local or remote)
 
-### Backend
+### Quick start (Windows)
+
+```bash
+setup.bat     # one time only: restores packages, creates the DB, installs npm packages
+run-dev.bat   # every time after: opens Backend and Frontend each in their own window
+```
+
+Backend: http://localhost:5080/swagger — Frontend: http://localhost:4200
+
+### Backend (manual steps)
 
 ```bash
 cd Backend
-
-# Set the real secrets (never committed) — run once per machine
-dotnet user-secrets init --project src/MaintainHub.WebAPI
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=.;Database=MaintainHubDb;Trusted_Connection=True;TrustServerCertificate=True" --project src/MaintainHub.WebAPI
-dotnet user-secrets set "Jwt:SigningKey" "<a long random secret, at least 32 characters>" --project src/MaintainHub.WebAPI
 
 # Restore and build
 dotnet restore
