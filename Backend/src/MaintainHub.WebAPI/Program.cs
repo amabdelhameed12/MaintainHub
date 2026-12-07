@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Hangfire;
 using MaintainHub.Application;
@@ -20,7 +21,8 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
 
 var isTesting = builder.Environment.IsEnvironment("Testing");
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration, enableBackgroundJobs: !isTesting);
 builder.Services.AddJwtAuthentication(builder.Configuration);

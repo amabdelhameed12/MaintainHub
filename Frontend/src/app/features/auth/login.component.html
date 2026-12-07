@@ -1,21 +1,84 @@
 <div class="login-page">
-  <form class="login-card card" (ngSubmit)="submit()">
-    <h2>{{ 'app.name' | translate }}</h2>
-
-    <div class="form-field">
-      <label>{{ 'auth.email' | translate }}</label>
-      <input type="email" name="email" [(ngModel)]="email" required />
+  <section class="hero">
+    <div class="hero-brand">
+      <img src="logo-mark.svg" alt="" class="hero-logo" />
+      <div>
+        <span class="wordmark">Maintain<b>Hub</b></span>
+        <span class="hero-tagline">{{ 'app.tagline' | translate }}</span>
+      </div>
     </div>
 
-    <div class="form-field">
-      <label>{{ 'auth.password' | translate }}</label>
-      <input type="password" name="password" [(ngModel)]="password" required />
+    <div class="hero-body">
+      <h1>{{ 'auth.heroTitle' | translate }}</h1>
+      <p>{{ 'auth.heroText' | translate }}</p>
+
+      <ul class="features">
+        <li><span class="feature-icon"><i class="pi pi-qrcode"></i></span>{{ 'auth.feature1' | translate }}</li>
+        <li><span class="feature-icon"><i class="pi pi-clock"></i></span>{{ 'auth.feature2' | translate }}</li>
+        <li><span class="feature-icon"><i class="pi pi-calendar"></i></span>{{ 'auth.feature3' | translate }}</li>
+      </ul>
     </div>
 
-    <p class="error-text" *ngIf="errorMessage()">{{ errorMessage()! | translate }}</p>
+    <p class="hero-footer">© {{ year }} MaintainHub. {{ 'app.rights' | translate }}</p>
+  </section>
 
-    <button type="submit" class="submit-btn" [disabled]="submitting()">
-      {{ 'auth.signIn' | translate }}
-    </button>
-  </form>
+  <section class="form-side">
+    <div class="lang-switch">
+      <button type="button" [class.active]="languageService.current === 'ar'" (click)="languageService.apply('ar')">العربية</button>
+      <button type="button" [class.active]="languageService.current === 'en'" (click)="languageService.apply('en')">English</button>
+    </div>
+
+    <form class="login-form" (ngSubmit)="submit()" #loginForm="ngForm">
+      <div class="mobile-brand">
+        <img src="logo-mark.svg" alt="" />
+        <span class="wordmark dark">Maintain<b>Hub</b></span>
+      </div>
+
+      <h2>{{ 'auth.welcome' | translate }}</h2>
+      <p class="subtitle">{{ 'auth.subtitle' | translate }}</p>
+
+      <div class="field">
+        <label for="email">{{ 'auth.email' | translate }}</label>
+        <div class="input-wrap">
+          <i class="pi pi-envelope"></i>
+          <input id="email" type="email" name="email" dir="ltr" autocomplete="username"
+                 [placeholder]="'auth.emailPlaceholder' | translate" [(ngModel)]="email" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">{{ 'auth.password' | translate }}</label>
+        <div class="input-wrap">
+          <i class="pi pi-lock"></i>
+          <input id="password" [type]="showPassword() ? 'text' : 'password'" name="password" dir="ltr"
+                 autocomplete="current-password" [placeholder]="'auth.passwordPlaceholder' | translate"
+                 [(ngModel)]="password" required />
+          <button type="button" class="toggle-visibility" (click)="showPassword.set(!showPassword())"
+                  [attr.aria-label]="(showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | translate">
+            <i class="pi" [ngClass]="showPassword() ? 'pi-eye-slash' : 'pi-eye'"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="alert" *ngIf="errorMessage()">
+        <i class="pi pi-exclamation-circle"></i>
+        <span>{{ errorMessage()! | translate }}</span>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="submitting()">
+        <i class="pi pi-spin pi-spinner" *ngIf="submitting()"></i>
+        {{ (submitting() ? 'auth.signingIn' : 'auth.signIn') | translate }}
+      </button>
+
+      <div class="demo">
+        <span class="demo-title">{{ 'auth.demoAccounts' | translate }}</span>
+        <div class="demo-chips">
+          <button type="button" *ngFor="let account of demoAccounts" (click)="useDemo(account.email)">
+            <i class="pi" [ngClass]="account.icon"></i>
+            {{ ('enum.role.' + account.role) | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </section>
 </div>

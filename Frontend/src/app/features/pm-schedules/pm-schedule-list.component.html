@@ -13,15 +13,15 @@
     <input [(ngModel)]="instructions" name="instructions" />
   </div>
   <div class="form-field">
-    <label>Frequency</label>
+    <label>{{ 'pm.frequency' | translate }}</label>
     <select [(ngModel)]="frequency" name="frequency">
-      <option *ngFor="let f of frequencies" [value]="f">{{ f }}</option>
+      <option *ngFor="let f of frequencies" [value]="f">{{ ('enum.frequency.' + f) | translate }}</option>
     </select>
   </div>
   <div class="form-field">
     <label>{{ 'workOrder.priority' | translate }}</label>
     <select [(ngModel)]="priority" name="priority">
-      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+      <option *ngFor="let p of priorities" [value]="p">{{ ('enum.priority.' + p) | translate }}</option>
     </select>
   </div>
   <div class="form-field">
@@ -31,7 +31,7 @@
     </select>
   </div>
   <div class="form-field">
-    <label>First run</label>
+    <label>{{ 'pm.firstRun' | translate }}</label>
     <input type="datetime-local" [(ngModel)]="firstRunAt" name="firstRunAt" />
   </div>
   <div class="form-actions">
@@ -46,17 +46,17 @@
       <tr>
         <th>{{ 'workOrder.title' | translate }}</th>
         <th>{{ 'workOrder.asset' | translate }}</th>
-        <th>Frequency</th>
-        <th>Next Run</th>
+        <th>{{ 'pm.frequency' | translate }}</th>
+        <th>{{ 'pm.nextRun' | translate }}</th>
         <th>{{ 'common.actions' | translate }}</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let s of schedules()">
-        <td>{{ s.title }}</td>
+        <td><span class="cell-title">{{ s.title }}</span><span class="cell-sub" *ngIf="s.instructions">{{ s.instructions }}</span></td>
         <td>{{ s.assetName }}</td>
-        <td>{{ s.frequency }}</td>
-        <td>{{ s.nextRunAtUtc | date: 'medium' }}</td>
+        <td><span class="badge status-info">{{ ('enum.frequency.' + s.frequency) | translate }}</span></td>
+        <td><span class="ltr">{{ s.nextRunAtUtc | utc | date: 'dd/MM/yyyy HH:mm' }}</span></td>
         <td><button class="link-btn danger" (click)="remove(s)">{{ 'common.delete' | translate }}</button></td>
       </tr>
       <tr *ngIf="schedules().length === 0">

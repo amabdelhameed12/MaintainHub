@@ -21,7 +21,7 @@
     <thead>
       <tr>
         <th>{{ 'common.name' | translate }}</th>
-        <th>Assets</th>
+        <th>{{ 'common.assetsCount' | translate }}</th>
         <th *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">{{ 'common.actions' | translate }}</th>
       </tr>
     </thead>

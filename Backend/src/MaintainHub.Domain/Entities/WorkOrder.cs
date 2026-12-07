@@ -156,7 +156,10 @@ public class WorkOrder : BaseEntity
     public bool IsOverdue(DateTime? atUtc = null)
     {
         var now = atUtc ?? DateTime.UtcNow;
-        return Status is not (WorkOrderStatus.Closed or WorkOrderStatus.Rejected or WorkOrderStatus.Cancelled)
+        // Once the technician has finished the job the SLA is met, even if the
+        // supervisor has not closed it yet.
+        return Status is not (WorkOrderStatus.Completed or WorkOrderStatus.Closed
+                   or WorkOrderStatus.Rejected or WorkOrderStatus.Cancelled)
                && now > DueAtUtc;
     }
 

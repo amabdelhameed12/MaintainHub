@@ -40,8 +40,9 @@ public class AuditableEntityInterceptor : SaveChangesInterceptor
         {
             if (entry.State == EntityState.Added)
             {
-                entry.Entity.CreatedAtUtc = now;
-                entry.Entity.CreatedBy = actor;
+                if (entry.Entity.CreatedAtUtc == default)
+                    entry.Entity.CreatedAtUtc = now;
+                entry.Entity.CreatedBy ??= actor;
             }
             else if (entry.State == EntityState.Modified)
             {

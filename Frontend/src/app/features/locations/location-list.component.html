@@ -11,7 +11,7 @@
     <input [(ngModel)]="name" name="name" />
   </div>
   <div class="form-field">
-    <label>Floor</label>
+    <label>{{ 'location.floor' | translate }}</label>
     <input [(ngModel)]="floor" name="floor" />
   </div>
   <div class="form-field">
@@ -31,9 +31,9 @@
     <thead>
       <tr>
         <th>{{ 'common.name' | translate }}</th>
-        <th>Floor</th>
+        <th>{{ 'location.floor' | translate }}</th>
         <th>{{ 'nav.sites' | translate }}</th>
-        <th>Assets</th>
+        <th>{{ 'common.assetsCount' | translate }}</th>
         <th *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">{{ 'common.actions' | translate }}</th>
       </tr>
     </thead>

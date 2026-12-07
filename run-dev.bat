@@ -1,7 +1,7 @@
 @echo off
 echo Starting MaintainHub Backend and Frontend in separate windows...
 
-start "MaintainHub Backend" cmd /k "cd /d "%~dp0Backend\src\MaintainHub.WebAPI" && dotnet run"
+start "MaintainHub Backend" cmd /k "cd /d "%~dp0Backend\src\MaintainHub.WebAPI" && dotnet watch run --non-interactive"
 start "MaintainHub Frontend" cmd /k "cd /d "%~dp0Frontend" && npm start"
 
 echo.

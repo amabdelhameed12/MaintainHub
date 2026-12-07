@@ -10,6 +10,8 @@ import { Asset, AssetStatus } from '../../core/models/asset.models';
 import { Location, AssetCategory } from '../../core/models/master-data.models';
 import { AuthService } from '../../core/services/auth.service';
 
+import { assetStatusClass } from '../../shared/ui/badge-classes';
+
 @Component({
   selector: 'app-asset-detail',
   standalone: true,
@@ -17,6 +19,7 @@ import { AuthService } from '../../core/services/auth.service';
   templateUrl: './asset-detail.component.html'
 })
 export class AssetDetailComponent implements OnInit {
+  readonly assetBadge = assetStatusClass;
   readonly asset = signal<Asset | null>(null);
   readonly locations = signal<Location[]>([]);
   readonly categories = signal<AssetCategory[]>([]);

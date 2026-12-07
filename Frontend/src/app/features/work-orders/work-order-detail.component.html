@@ -1,63 +1,99 @@
 <div *ngIf="workOrder() as wo">
+  <a routerLink="/work-orders" class="back-link"><i class="pi pi-arrow-right rtl-flip"></i>{{ 'nav.workOrders' | translate }}</a>
+
   <div class="page-header">
-    <h2>{{ wo.title }}</h2>
-    <span class="badge status-default">{{ wo.status }}</span>
+    <div>
+      <div class="title-meta">
+        <span class="code-chip">WO-{{ wo.id.toString().padStart(5, '0') }}</span>
+        <span [class]="statusBadge(wo.status)">{{ ('enum.status.' + wo.status) | translate }}</span>
+        <span [class]="priorityBadge(wo.priority)">{{ ('enum.priority.' + wo.priority) | translate }}</span>
+      </div>
+      <h2>{{ wo.title }}</h2>
+    </div>
   </div>
 
   <div class="detail-grid">
     <div class="card">
-      <h3>Details</h3>
-      <p><strong>{{ 'workOrder.description' | translate }}:</strong> {{ wo.description }}</p>
-      <p><strong>{{ 'workOrder.asset' | translate }}:</strong> {{ wo.assetName }}</p>
-      <p><strong>{{ 'workOrder.priority' | translate }}:</strong> {{ wo.priority }}</p>
-      <p><strong>{{ 'workOrder.assignedTo' | translate }}:</strong> {{ wo.assignedToName || '-' }}</p>
-      <p><strong>{{ 'workOrder.dueDate' | translate }}:</strong> {{ wo.dueAtUtc | date: 'medium' }}</p>
-      <p *ngIf="wo.resolutionNotes"><strong>{{ 'workOrder.resolutionNotes' | translate }}:</strong> {{ wo.resolutionNotes }}</p>
-      <p *ngIf="wo.rejectionReason"><strong>{{ 'workOrder.rejectionReason' | translate }}:</strong> {{ wo.rejectionReason }}</p>
+      <h3>{{ 'common.details' | translate }}</h3>
+      <dl class="info-list">
+        <div class="full" *ngIf="wo.description">
+          <dt>{{ 'workOrder.description' | translate }}</dt>
+          <dd>{{ wo.description }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'workOrder.asset' | translate }}</dt>
+          <dd><a [routerLink]="['/assets', wo.assetId]">{{ wo.assetName }}</a></dd>
+        </div>
+        <div>
+          <dt>{{ 'workOrder.assignedTo' | translate }}</dt>
+          <dd>{{ wo.assignedToName || '—' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'workOrder.type' | translate }}</dt>
+          <dd>{{ ('enum.type.' + wo.type) | translate }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'workOrder.source' | translate }}</dt>
+          <dd>{{ ('enum.source.' + wo.source) | translate }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'workOrder.dueDate' | translate }}</dt>
+          <dd class="ltr-cell">{{ wo.dueAtUtc | utc | date: 'dd/MM/yyyy HH:mm' }}</dd>
+        </div>
+        <div *ngIf="wo.reporterName">
+          <dt>{{ 'workOrder.reporter' | translate }}</dt>
+          <dd>{{ wo.reporterName }} <span class="muted ltr" *ngIf="wo.reporterContact">{{ wo.reporterContact }}</span></dd>
+        </div>
+        <div class="full" *ngIf="wo.resolutionNotes">
+          <dt>{{ 'workOrder.resolutionNotes' | translate }}</dt>
+          <dd>{{ wo.resolutionNotes }}</dd>
+        </div>
+        <div class="full" *ngIf="wo.rejectionReason">
+          <dt>{{ 'workOrder.rejectionReason' | translate }}</dt>
+          <dd>{{ wo.rejectionReason }}</dd>
+        </div>
+      </dl>
 
-      <div class="actions-row" *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">
-        <select [(ngModel)]="assigneeId">
-          <option *ngFor="let user of users()" [ngValue]="user.id">{{ user.fullName }}</option>
-        </select>
-        <button class="secondary-btn" (click)="assign()">{{ 'workOrder.assign' | translate }}</button>
-      </div>
+      <div class="action-panel">
+        <div class="assign-row" *ngIf="(wo.status === 'New' || wo.status === 'Assigned') && authService.hasAnyRole('Admin', 'Supervisor')">
+          <label>{{ 'workOrder.assignedTo' | translate }}</label>
+          <div class="inline">
+            <select [(ngModel)]="assigneeId">
+              <option [ngValue]="null" disabled>{{ 'workOrder.chooseTechnician' | translate }}</option>
+              <option *ngFor="let user of technicians()" [ngValue]="user.id">{{ user.fullName }}</option>
+            </select>
+            <button class="primary-btn" (click)="assign()" [disabled]="!assigneeId">
+              <i class="pi pi-user-plus"></i>{{ 'workOrder.assign' | translate }}
+            </button>
+          </div>
+        </div>
 
-      <div class="actions-row">
-        <button class="secondary-btn" *ngIf="wo.status === 'Assigned' || wo.status === 'OnHold'" (click)="start()">
-          {{ 'workOrder.start' | translate }}
-        </button>
-        <button class="secondary-btn" *ngIf="wo.status === 'InProgress'" (click)="hold()">
-          {{ 'workOrder.hold' | translate }}
-        </button>
-        <button class="primary-btn" *ngIf="wo.status === 'InProgress'" (click)="complete()">
-          {{ 'workOrder.complete' | translate }}
-        </button>
-        <button
-          class="primary-btn"
-          *ngIf="wo.status === 'Completed' && authService.hasAnyRole('Admin', 'Supervisor')"
-          (click)="close()"
-        >
-          {{ 'workOrder.close' | translate }}
-        </button>
-        <button
-          class="secondary-btn"
-          *ngIf="(wo.status === 'New' || wo.status === 'Assigned') && authService.hasAnyRole('Admin', 'Supervisor')"
-          (click)="cancel()"
-        >
-          {{ 'workOrder.cancel' | translate }}
-        </button>
-      </div>
+        <div class="inline" *ngIf="wo.status === 'InProgress'">
+          <input [(ngModel)]="resolutionNotes" [placeholder]="'workOrder.resolutionNotes' | translate" />
+        </div>
 
-      <div class="actions-row" *ngIf="wo.status === 'InProgress'">
-        <input [(ngModel)]="resolutionNotes" [placeholder]="'workOrder.resolutionNotes' | translate" />
-      </div>
+        <div class="inline buttons">
+          <button class="primary-btn" *ngIf="wo.status === 'Assigned' || wo.status === 'OnHold'" (click)="start()">
+            <i class="pi pi-play"></i>{{ 'workOrder.start' | translate }}
+          </button>
+          <button class="primary-btn" *ngIf="wo.status === 'InProgress'" (click)="complete()">
+            <i class="pi pi-check"></i>{{ 'workOrder.complete' | translate }}
+          </button>
+          <button class="secondary-btn" *ngIf="wo.status === 'InProgress'" (click)="hold()">
+            <i class="pi pi-pause"></i>{{ 'workOrder.hold' | translate }}
+          </button>
+          <button class="primary-btn" *ngIf="wo.status === 'Completed' && authService.hasAnyRole('Admin', 'Supervisor')" (click)="close()">
+            <i class="pi pi-lock"></i>{{ 'workOrder.close' | translate }}
+          </button>
+          <button class="link-btn danger" *ngIf="(wo.status === 'New' || wo.status === 'Assigned') && authService.hasAnyRole('Admin', 'Supervisor')" (click)="cancel()">
+            {{ 'workOrder.cancel' | translate }}
+          </button>
+        </div>
 
-      <div
-        class="actions-row"
-        *ngIf="(wo.status === 'New' || wo.status === 'Assigned') && authService.hasAnyRole('Admin', 'Supervisor')"
-      >
-        <input [(ngModel)]="rejectionReason" [placeholder]="'workOrder.rejectionReason' | translate" />
-        <button class="secondary-btn" (click)="reject()">{{ 'workOrder.reject' | translate }}</button>
+        <div class="inline" *ngIf="(wo.status === 'New' || wo.status === 'Assigned') && authService.hasAnyRole('Admin', 'Supervisor')">
+          <input [(ngModel)]="rejectionReason" [placeholder]="'workOrder.rejectionReason' | translate" />
+          <button class="secondary-btn" (click)="reject()" [disabled]="!rejectionReason.trim()">{{ 'workOrder.reject' | translate }}</button>
+        </div>
       </div>
     </div>
 
@@ -65,9 +101,11 @@
       <h3>{{ 'workOrder.history' | translate }}</h3>
       <ul class="timeline">
         <li *ngFor="let h of wo.statusHistory">
-          <strong>{{ h.toStatus }}</strong>
-          <span class="timeline-date">{{ h.changedAtUtc | date: 'short' }}</span>
-          <span *ngIf="h.changedBy"> - {{ h.changedBy }}</span>
+          <div class="tl-head">
+            <strong>{{ ('enum.status.' + h.toStatus) | translate }}</strong>
+            <span class="timeline-date ltr">{{ h.changedAtUtc | utc | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <span class="tl-by" *ngIf="h.changedBy">{{ h.changedBy }}</span>
         </li>
       </ul>
     </div>
@@ -78,8 +116,10 @@
       <h3>{{ 'workOrder.comments' | translate }}</h3>
       <ul class="comment-list">
         <li *ngFor="let c of wo.comments">
-          <strong>{{ c.authorName }}</strong>
-          <span class="timeline-date">{{ c.createdAtUtc | date: 'short' }}</span>
+          <div class="tl-head">
+            <strong>{{ c.authorName }}</strong>
+            <span class="timeline-date ltr">{{ c.createdAtUtc | utc | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
           <p>{{ c.body }}</p>
         </li>
       </ul>

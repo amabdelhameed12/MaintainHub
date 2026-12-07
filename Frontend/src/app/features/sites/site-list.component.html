@@ -11,7 +11,7 @@
     <input [(ngModel)]="name" name="name" />
   </div>
   <div class="form-field">
-    <label>Address</label>
+    <label>{{ 'site.address' | translate }}</label>
     <input [(ngModel)]="address" name="address" />
   </div>
   <div class="form-actions">
@@ -25,8 +25,8 @@
     <thead>
       <tr>
         <th>{{ 'common.name' | translate }}</th>
-        <th>Address</th>
-        <th>Locations</th>
+        <th>{{ 'site.address' | translate }}</th>
+        <th>{{ 'location.locationsCount' | translate }}</th>
         <th *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">{{ 'common.actions' | translate }}</th>
       </tr>
     </thead>

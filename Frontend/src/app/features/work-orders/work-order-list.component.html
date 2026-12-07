@@ -1,16 +1,21 @@
 <div class="page-header">
-  <h2>{{ 'nav.workOrders' | translate }}</h2>
-  <button class="primary-btn" (click)="startAdd()">{{ 'workOrder.createWorkOrder' | translate }}</button>
+  <div>
+    <h2>{{ 'nav.workOrders' | translate }}</h2>
+    <p class="page-subtitle">{{ 'common.total' | translate }}: {{ total() }}</p>
+  </div>
+  <button class="primary-btn" (click)="startAdd()"><i class="pi pi-plus"></i>{{ 'workOrder.createWorkOrder' | translate }}</button>
 </div>
 
 <div class="card filter-bar">
-  <select [(ngModel)]="statusFilter" (ngModelChange)="load()">
-    <option value="">{{ 'common.status' | translate }}: All</option>
-    <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
-  </select>
-  <label class="checkbox-label">
+  <div class="status-tabs">
+    <button type="button" [class.active]="statusFilter === ''" (click)="setStatus('')">{{ 'common.all' | translate }}</button>
+    <button type="button" *ngFor="let status of statuses" [class.active]="statusFilter === status" (click)="setStatus(status)">
+      {{ ('enum.status.' + status) | translate }}
+    </button>
+  </div>
+  <label class="checkbox-label overdue-toggle">
     <input type="checkbox" [(ngModel)]="onlyOverdue" (ngModelChange)="load()" />
-    {{ 'dashboard.overdue' | translate }}
+    {{ 'workOrder.overdueOnly' | translate }}
   </label>
 </div>
 
@@ -26,14 +31,14 @@
   <div class="form-field">
     <label>{{ 'workOrder.type' | translate }}</label>
     <select [(ngModel)]="type" name="type">
-      <option value="Corrective">Corrective</option>
-      <option value="Preventive">Preventive</option>
+      <option value="Corrective">{{ 'enum.type.Corrective' | translate }}</option>
+      <option value="Preventive">{{ 'enum.type.Preventive' | translate }}</option>
     </select>
   </div>
   <div class="form-field">
     <label>{{ 'workOrder.priority' | translate }}</label>
     <select [(ngModel)]="priority" name="priority">
-      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+      <option *ngFor="let p of priorities" [value]="p">{{ ('enum.priority.' + p) | translate }}</option>
     </select>
   </div>
   <div class="form-field">
@@ -43,7 +48,7 @@
     </select>
   </div>
   <div class="form-actions">
-    <button class="primary-btn" (click)="save()">{{ 'common.save' | translate }}</button>
+    <button class="primary-btn" (click)="save()" [disabled]="!title.trim() || !assetId">{{ 'common.save' | translate }}</button>
     <button class="secondary-btn" (click)="showForm.set(false)">{{ 'common.cancel' | translate }}</button>
   </div>
 </div>
@@ -52,25 +57,39 @@
   <table class="data-table">
     <thead>
       <tr>
+        <th>#</th>
         <th>{{ 'workOrder.title' | translate }}</th>
-        <th>{{ 'workOrder.asset' | translate }}</th>
         <th>{{ 'workOrder.priority' | translate }}</th>
         <th>{{ 'workOrder.status' | translate }}</th>
         <th>{{ 'workOrder.assignedTo' | translate }}</th>
+        <th>{{ 'workOrder.createdAt' | translate }}</th>
         <th>{{ 'workOrder.dueDate' | translate }}</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let item of items()" [routerLink]="['/work-orders', item.id]" class="clickable-row">
-        <td>{{ item.title }}</td>
-        <td>{{ item.assetName }}</td>
-        <td><span [class]="priorityClass(item.priority)">{{ item.priority }}</span></td>
-        <td>{{ item.status }}</td>
-        <td>{{ item.assignedToName || '-' }}</td>
-        <td [class.overdue-text]="item.isOverdue">{{ item.dueAtUtc | date: 'short' }}</td>
+        <td><span class="code-chip">WO-{{ item.id.toString().padStart(5, '0') }}</span></td>
+        <td>
+          <span class="cell-title">{{ item.title }}</span>
+          <span class="cell-sub">
+            <i class="pi" [ngClass]="item.type === 'Preventive' ? 'pi-calendar' : 'pi-box'"></i>
+            {{ item.assetName }}
+          </span>
+        </td>
+        <td><span [class]="priorityBadge(item.priority)">{{ ('enum.priority.' + item.priority) | translate }}</span></td>
+        <td><span [class]="statusBadge(item.status)">{{ ('enum.status.' + item.status) | translate }}</span></td>
+        <td>{{ item.assignedToName || '—' }}</td>
+        <td><span class="ltr muted">{{ item.createdAtUtc | utc | date: 'dd/MM/yyyy' }}</span></td>
+        <td>
+          <span class="ltr" [class.overdue-text]="item.isOverdue">{{ item.dueAtUtc | utc | date: 'dd/MM/yyyy HH:mm' }}</span>
+          <span class="badge status-danger overdue-flag" *ngIf="item.isOverdue">{{ 'workOrder.overdueBadge' | translate }}</span>
+        </td>
       </tr>
-      <tr *ngIf="items().length === 0">
-        <td colspan="6">{{ 'common.noData' | translate }}</td>
+      <tr class="empty-row" *ngIf="items().length === 0">
+        <td colspan="7">
+          <i class="pi pi-inbox"></i><br />
+          {{ 'common.noData' | translate }}
+        </td>
       </tr>
     </tbody>
   </table>

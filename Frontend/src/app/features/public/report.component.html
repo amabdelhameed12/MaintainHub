@@ -1,19 +1,29 @@
 <div class="public-page">
+  <header class="public-brand">
+    <img src="logo-mark.svg" alt="" />
+    <span class="wordmark">Maintain<b>Hub</b></span>
+  </header>
+
   <div class="public-card card" *ngIf="notFound()">
-    <p>Asset not found.</p>
+    <p>{{ 'public.assetNotFound' | translate }}</p>
   </div>
 
   <div class="public-card card" *ngIf="submitted()">
-    <h2>{{ 'public.submitted' | translate }}</h2>
+    <div class="success">
+      <span class="success-icon"><i class="pi pi-check"></i></span>
+      <h2>{{ 'public.submitted' | translate }}</h2>
+    </div>
   </div>
 
   <div class="public-card card" *ngIf="!submitted() && !notFound() && assetInfo() as info">
     <h2>{{ 'public.reportTitle' | translate }}</h2>
 
     <div class="asset-summary">
-      <p><strong>{{ info.assetName }}</strong> ({{ info.code }})</p>
-      <p>{{ info.locationName }} - {{ info.siteName }}</p>
-      <span class="badge status-default">{{ info.status }}</span>
+      <span class="asset-icon"><i class="pi pi-box"></i></span>
+      <div>
+        <p><strong>{{ info.assetName }}</strong> <span class="code-chip">{{ info.code }}</span></p>
+        <p class="where"><i class="pi pi-map-marker"></i> {{ info.locationName }} — {{ info.siteName }}</p>
+      </div>
     </div>
 
     <form (ngSubmit)="submit()">

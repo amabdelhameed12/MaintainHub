@@ -8,17 +8,17 @@
 
   <div class="detail-grid">
     <div class="card">
-      <h3>Details</h3>
+      <h3>{{ 'common.details' | translate }}</h3>
 
-      <ng-container *ngIf="!editing()">
-        <p><strong>{{ 'asset.code' | translate }}:</strong> {{ a.code }}</p>
-        <p><strong>{{ 'asset.manufacturer' | translate }}:</strong> {{ a.manufacturer }}</p>
-        <p><strong>{{ 'asset.model' | translate }}:</strong> {{ a.modelNumber }}</p>
-        <p><strong>{{ 'asset.serialNumber' | translate }}:</strong> {{ a.serialNumber }}</p>
-        <p><strong>{{ 'asset.location' | translate }}:</strong> {{ a.locationName }} ({{ a.siteName }})</p>
-        <p><strong>{{ 'asset.category' | translate }}:</strong> {{ a.categoryName }}</p>
-        <p><strong>{{ 'common.status' | translate }}:</strong> {{ a.status }}</p>
-      </ng-container>
+      <dl class="info-list" *ngIf="!editing()">
+        <div><dt>{{ 'asset.code' | translate }}</dt><dd><span class="code-chip">{{ a.code }}</span></dd></div>
+        <div><dt>{{ 'common.status' | translate }}</dt><dd><span [class]="assetBadge(a.status)">{{ ('enum.assetStatus.' + a.status) | translate }}</span></dd></div>
+        <div><dt>{{ 'asset.manufacturer' | translate }}</dt><dd>{{ a.manufacturer || '—' }}</dd></div>
+        <div><dt>{{ 'asset.model' | translate }}</dt><dd>{{ a.modelNumber || '—' }}</dd></div>
+        <div><dt>{{ 'asset.serialNumber' | translate }}</dt><dd class="ltr">{{ a.serialNumber || '—' }}</dd></div>
+        <div><dt>{{ 'asset.category' | translate }}</dt><dd>{{ a.categoryName }}</dd></div>
+        <div class="full"><dt>{{ 'asset.location' | translate }}</dt><dd>{{ a.locationName }} — {{ a.siteName }}</dd></div>
+      </dl>
 
       <form *ngIf="editing()" class="edit-form">
         <div class="form-field">
@@ -52,7 +52,7 @@
         <div class="form-field">
           <label>{{ 'common.status' | translate }}</label>
           <select [(ngModel)]="editModel.status" name="status">
-            <option *ngFor="let status of statuses" [ngValue]="status">{{ status }}</option>
+            <option *ngFor="let status of statuses" [ngValue]="status">{{ ('enum.assetStatus.' + status) | translate }}</option>
           </select>
         </div>
         <div class="form-actions">

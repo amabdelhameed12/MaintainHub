@@ -1,43 +1,139 @@
-<div *ngIf="summary() as s">
+<div class="page-header">
+  <div>
+    <h2>{{ 'dashboard.greeting' | translate: { name: firstName() } }}</h2>
+    <p class="page-subtitle">{{ 'dashboard.subtitle' | translate }}</p>
+  </div>
+  <a routerLink="/work-orders" class="primary-btn"><i class="pi pi-plus"></i>{{ 'workOrder.createWorkOrder' | translate }}</a>
+</div>
+
+<ng-container *ngIf="summary() as s; else loading">
   <div class="stat-grid">
-    <div class="stat-card card">
-      <span class="stat-value">{{ s.openWorkOrders }}</span>
-      <span class="stat-label">{{ 'dashboard.openWorkOrders' | translate }}</span>
+    <a class="stat-card" routerLink="/work-orders">
+      <span class="stat-icon blue"><i class="pi pi-inbox"></i></span>
+      <span class="stat-text">
+        <span class="stat-value">{{ s.openWorkOrders }}</span>
+        <span class="stat-label">{{ 'dashboard.openWorkOrders' | translate }}</span>
+      </span>
+    </a>
+    <a class="stat-card" routerLink="/work-orders" [queryParams]="{ overdue: true }">
+      <span class="stat-icon red"><i class="pi pi-exclamation-triangle"></i></span>
+      <span class="stat-text">
+        <span class="stat-value danger">{{ s.overdueWorkOrders }}</span>
+        <span class="stat-label">{{ 'dashboard.overdue' | translate }}</span>
+      </span>
+    </a>
+    <div class="stat-card">
+      <span class="stat-icon green"><i class="pi pi-check-circle"></i></span>
+      <span class="stat-text">
+        <span class="stat-value">{{ s.completedThisMonth }}</span>
+        <span class="stat-label">{{ 'dashboard.completedThisMonth' | translate }}</span>
+      </span>
     </div>
-    <div class="stat-card card overdue">
-      <span class="stat-value">{{ s.overdueWorkOrders }}</span>
-      <span class="stat-label">{{ 'dashboard.overdue' | translate }}</span>
-    </div>
-    <div class="stat-card card">
-      <span class="stat-value">{{ s.completedThisMonth }}</span>
-      <span class="stat-label">{{ 'dashboard.completedThisMonth' | translate }}</span>
-    </div>
-    <div class="stat-card card operational">
-      <span class="stat-value">{{ s.operationalAssets }}</span>
-      <span class="stat-label">{{ 'dashboard.operational' | translate }}</span>
-    </div>
-    <div class="stat-card card">
-      <span class="stat-value">{{ s.underMaintenanceAssets }}</span>
-      <span class="stat-label">{{ 'dashboard.underMaintenance' | translate }}</span>
-    </div>
-    <div class="stat-card card">
-      <span class="stat-value">{{ s.outOfServiceAssets }}</span>
-      <span class="stat-label">{{ 'dashboard.outOfService' | translate }}</span>
-    </div>
+    <a class="stat-card" routerLink="/assets">
+      <span class="stat-icon teal"><i class="pi pi-box"></i></span>
+      <span class="stat-text">
+        <span class="stat-value">{{ s.operationalAssets + s.underMaintenanceAssets + s.outOfServiceAssets }}</span>
+        <span class="stat-label">{{ 'nav.assets' | translate }}</span>
+      </span>
+      <span class="asset-health">
+        <span class="seg ok" [style.flex]="s.operationalAssets || 0" [title]="'dashboard.operational' | translate"></span>
+        <span class="seg warn" [style.flex]="s.underMaintenanceAssets || 0" [title]="'dashboard.underMaintenance' | translate"></span>
+        <span class="seg danger" [style.flex]="s.outOfServiceAssets || 0" [title]="'dashboard.outOfService' | translate"></span>
+      </span>
+    </a>
   </div>
 
   <div class="chart-grid">
-    <div class="card chart-card">
-      <h3>{{ 'dashboard.byStatus' | translate }}</h3>
-      <canvas baseChart [data]="statusChart" type="doughnut"></canvas>
-    </div>
-    <div class="card chart-card">
-      <h3>{{ 'dashboard.byPriority' | translate }}</h3>
-      <canvas baseChart [data]="priorityChart" type="bar"></canvas>
-    </div>
     <div class="card chart-card wide">
-      <h3>{{ 'dashboard.trend' | translate }}</h3>
-      <canvas baseChart [data]="trendChart" type="line"></canvas>
+      <div class="card-head">
+        <h3>{{ 'dashboard.trend' | translate }}</h3>
+      </div>
+      <div class="chart-box">
+        <canvas baseChart [data]="trendChart" [options]="trendOptions" type="bar"></canvas>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="card-head">
+        <h3>{{ 'dashboard.byStatus' | translate }}</h3>
+      </div>
+      <div class="chart-box doughnut">
+        <canvas baseChart [data]="statusChart" [options]="doughnutOptions" type="doughnut"></canvas>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="card-head">
+        <h3>{{ 'dashboard.byPriority' | translate }}</h3>
+      </div>
+      <ul class="priority-bars">
+        <li *ngFor="let p of priorityRows()">
+          <span class="p-label"><span [class]="priorityBadge(p.priority)">{{ ('enum.priority.' + p.priority) | translate }}</span></span>
+          <span class="p-track"><span class="p-fill" [ngClass]="'p-' + p.priority" [style.width.%]="p.percent"></span></span>
+          <span class="p-count">{{ p.count }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card chart-card">
+      <div class="card-head">
+        <h3>{{ 'dashboard.assetsGroup' | translate }}</h3>
+      </div>
+      <ul class="health-list">
+        <li>
+          <span class="badge status-ok">{{ 'dashboard.operational' | translate }}</span>
+          <strong>{{ s.operationalAssets }}</strong>
+        </li>
+        <li>
+          <span class="badge status-warn">{{ 'dashboard.underMaintenance' | translate }}</span>
+          <strong>{{ s.underMaintenanceAssets }}</strong>
+        </li>
+        <li>
+          <span class="badge status-danger">{{ 'dashboard.outOfService' | translate }}</span>
+          <strong>{{ s.outOfServiceAssets }}</strong>
+        </li>
+      </ul>
     </div>
   </div>
-</div>
+
+  <div class="card recent">
+    <div class="card-head">
+      <h3>{{ 'dashboard.openWorkOrders' | translate }}</h3>
+      <a routerLink="/work-orders" class="link-btn">{{ 'common.viewAll' | translate }}</a>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>{{ 'workOrder.title' | translate }}</th>
+          <th>{{ 'workOrder.priority' | translate }}</th>
+          <th>{{ 'workOrder.status' | translate }}</th>
+          <th>{{ 'workOrder.assignedTo' | translate }}</th>
+          <th>{{ 'workOrder.dueDate' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of recent()" [routerLink]="['/work-orders', item.id]" class="clickable-row">
+          <td>
+            <span class="cell-title">{{ item.title }}</span>
+            <span class="cell-sub">{{ item.assetName }}</span>
+          </td>
+          <td><span [class]="priorityBadge(item.priority)">{{ ('enum.priority.' + item.priority) | translate }}</span></td>
+          <td><span [class]="statusBadge(item.status)">{{ ('enum.status.' + item.status) | translate }}</span></td>
+          <td>{{ item.assignedToName || '—' }}</td>
+          <td [class.overdue-text]="item.isOverdue">
+            <span class="ltr">{{ item.dueAtUtc | utc | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </td>
+        </tr>
+        <tr class="empty-row" *ngIf="recent().length === 0">
+          <td colspan="5">{{ 'common.noData' | translate }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-container>
+
+<ng-template #loading>
+  <div class="stat-grid">
+    <div class="stat-card skeleton" *ngFor="let i of [1, 2, 3, 4]"></div>
+  </div>
+</ng-template>

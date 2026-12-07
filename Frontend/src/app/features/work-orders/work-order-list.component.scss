@@ -1,0 +1,58 @@
+.filter-bar {
+  justify-content: space-between;
+}
+
+.status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+
+  button {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--mh-muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      background: #efebe1;
+      color: var(--mh-text);
+    }
+
+    &.active {
+      background: var(--mh-primary-50);
+      border-color: var(--mh-primary-100);
+      color: var(--mh-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.overdue-toggle {
+  color: var(--mh-danger);
+  font-weight: 600;
+}
+
+.cell-sub i {
+  font-size: 0.75rem;
+  margin-inline-end: 0.2rem;
+}
+
+.muted {
+  color: var(--mh-muted);
+}
+
+.overdue-flag {
+  margin-inline-start: 0.4rem;
+}
+
+.empty-row i {
+  font-size: 1.6rem;
+  color: var(--mh-subtle);
+  margin-bottom: 0.4rem;
+}

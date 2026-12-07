@@ -1,6 +1,6 @@
 <div class="page-header">
   <h2>{{ 'nav.notifications' | translate }}</h2>
-  <button class="secondary-btn" (click)="markAllAsRead()">Mark all as read</button>
+  <button class="secondary-btn" (click)="markAllAsRead()"><i class="pi pi-check"></i>{{ 'common.markAllRead' | translate }}</button>
 </div>
 
 <div class="card">
@@ -11,7 +11,7 @@
       (click)="markAsRead(n)"
     >
       <strong>{{ n.title }}</strong>
-      <span class="timeline-date">{{ n.createdAtUtc | date: 'short' }}</span>
+      <span class="timeline-date"><span class="ltr">{{ n.createdAtUtc | utc | date: 'dd/MM/yyyy HH:mm' }}</span></span>
       <p>{{ n.body }}</p>
     </li>
     <li *ngIf="notifications().length === 0">{{ 'common.noData' | translate }}</li>

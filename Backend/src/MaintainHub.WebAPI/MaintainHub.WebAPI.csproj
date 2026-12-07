@@ -5,6 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>MaintainHub.WebAPI</RootNamespace>
+    <Product>MaintainHub</Product>
+    <Description>MaintainHub REST API: work orders, assets and QR-based fault reporting.</Description>
     <UserSecretsId>a7e7f2d1-9b7a-4f5a-9c1e-maintainhub-webapi</UserSecretsId>
   </PropertyGroup>
 

@@ -1,8 +1,22 @@
 <div class="page-header">
-  <h2>{{ 'nav.assets' | translate }}</h2>
+  <div>
+    <h2>{{ 'nav.assets' | translate }}</h2>
+    <p class="page-subtitle">{{ 'common.total' | translate }}: {{ assets().length }}</p>
+  </div>
   <button class="primary-btn" *ngIf="authService.hasAnyRole('Admin', 'Supervisor')" (click)="startAdd()">
-    {{ 'common.add' | translate }}
+    <i class="pi pi-plus"></i>{{ 'common.add' | translate }}
   </button>
+</div>
+
+<div class="card filter-bar">
+  <div class="search">
+    <i class="pi pi-search"></i>
+    <input type="search" [ngModel]="query()" (ngModelChange)="query.set($event)" [placeholder]="'common.searchAssets' | translate" />
+  </div>
+  <select [ngModel]="categoryFilter()" (ngModelChange)="categoryFilter.set($event)">
+    <option [ngValue]="null">{{ 'asset.category' | translate }}: {{ 'common.all' | translate }}</option>
+    <option *ngFor="let c of categories()" [ngValue]="c.id">{{ c.name }}</option>
+  </select>
 </div>
 
 <div class="card form-card" *ngIf="showForm()">
@@ -48,14 +62,20 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let asset of assets()" [routerLink]="['/assets', asset.id]" class="clickable-row">
-        <td>{{ asset.code }}</td>
-        <td>{{ asset.name }}</td>
-        <td>{{ asset.locationName }}</td>
+      <tr *ngFor="let asset of filtered()" [routerLink]="['/assets', asset.id]" class="clickable-row">
+        <td><span class="code-chip">{{ asset.code }}</span></td>
+        <td>
+          <span class="cell-title">{{ asset.name }}</span>
+          <span class="cell-sub" *ngIf="asset.manufacturer">{{ asset.manufacturer }}</span>
+        </td>
+        <td>
+          {{ asset.locationName }}
+          <span class="cell-sub">{{ asset.siteName }}</span>
+        </td>
         <td>{{ asset.categoryName }}</td>
-        <td><span [class]="statusClass(asset.status)">{{ asset.status }}</span></td>
+        <td><span [class]="statusClass(asset.status)">{{ ('enum.assetStatus.' + asset.status) | translate }}</span></td>
       </tr>
-      <tr *ngIf="assets().length === 0">
+      <tr class="empty-row" *ngIf="filtered().length === 0">
         <td colspan="5">{{ 'common.noData' | translate }}</td>
       </tr>
     </tbody>

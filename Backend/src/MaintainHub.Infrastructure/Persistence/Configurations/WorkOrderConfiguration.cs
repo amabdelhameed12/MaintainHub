@@ -54,6 +54,8 @@ public class WorkOrderStatusHistoryConfiguration : IEntityTypeConfiguration<Work
             .WithMany(w => w.StatusHistory)
             .HasForeignKey(h => h.WorkOrderId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasQueryFilter(h => !h.IsDeleted && !h.WorkOrder.IsDeleted);
     }
 }
 
@@ -72,6 +74,8 @@ public class WorkOrderCommentConfiguration : IEntityTypeConfiguration<WorkOrderC
             .WithMany()
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasQueryFilter(c => !c.IsDeleted && !c.WorkOrder.IsDeleted && !c.User.IsDeleted);
     }
 }
 
@@ -88,5 +92,7 @@ public class WorkOrderAttachmentConfiguration : IEntityTypeConfiguration<WorkOrd
             .WithMany(w => w.Attachments)
             .HasForeignKey(a => a.WorkOrderId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasQueryFilter(a => !a.IsDeleted && !a.WorkOrder.IsDeleted);
     }
 }

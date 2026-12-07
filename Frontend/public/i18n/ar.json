@@ -1,6 +1,8 @@
 {
   "app": {
-    "name": "مينتين هب"
+    "name": "MaintainHub",
+    "tagline": "منصة إدارة الصيانة والمرافق",
+    "rights": "جميع الحقوق محفوظة"
   },
   "nav": {
     "dashboard": "لوحة التحكم",
@@ -12,14 +14,30 @@
     "pmSchedules": "الصيانة الوقائية",
     "notifications": "الإشعارات",
     "users": "المستخدمون",
-    "logout": "تسجيل الخروج"
+    "logout": "تسجيل الخروج",
+    "main": "الرئيسية",
+    "operations": "العمليات",
+    "setup": "الإعدادات"
   },
   "auth": {
     "login": "تسجيل الدخول",
     "email": "البريد الإلكتروني",
     "password": "كلمة المرور",
     "signIn": "دخول",
-    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "welcome": "مرحباً بعودتك",
+    "subtitle": "سجّل دخولك لمتابعة أوامر الصيانة والأصول",
+    "emailPlaceholder": "name@company.com",
+    "passwordPlaceholder": "أدخل كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "signingIn": "جارٍ تسجيل الدخول...",
+    "demoAccounts": "حسابات تجريبية للعرض",
+    "heroTitle": "صيانة أسرع، أصول تعمل دائماً",
+    "heroText": "امسح رمز QR على أي جهاز وأبلغ عن العطل في ثوانٍ، وتابع أوامر الصيانة من البلاغ حتى الإغلاق.",
+    "feature1": "بلاغات فورية عبر رمز QR بدون تسجيل دخول",
+    "feature2": "إسناد ومتابعة أوامر الصيانة مع مؤشرات SLA",
+    "feature3": "جداول صيانة وقائية تولّد الأوامر تلقائياً"
   },
   "common": {
     "save": "حفظ",
@@ -32,7 +50,15 @@
     "actions": "إجراءات",
     "loading": "جاري التحميل...",
     "noData": "لا توجد بيانات لعرضها.",
-    "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا العنصر؟"
+    "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا العنصر؟",
+    "all": "الكل",
+    "details": "التفاصيل",
+    "markAllRead": "تحديد الكل كمقروء",
+    "search": "بحث",
+    "total": "الإجمالي",
+    "viewAll": "عرض الكل",
+    "assetsCount": "عدد الأصول",
+    "searchAssets": "ابحث بالاسم أو الرمز..."
   },
   "dashboard": {
     "openWorkOrders": "أوامر الصيانة المفتوحة",
@@ -43,7 +69,14 @@
     "outOfService": "خارج الخدمة",
     "byStatus": "أوامر الصيانة حسب الحالة",
     "byPriority": "الأوامر المفتوحة حسب الأولوية",
-    "trend": "الأوامر المنجزة (آخر 6 أشهر)"
+    "trend": "الأوامر المنجزة (آخر 6 أشهر)",
+    "title": "لوحة التحكم",
+    "greeting": "مرحباً، {{name}}",
+    "subtitle": "نظرة عامة على حالة الصيانة والأصول اليوم",
+    "workOrdersGroup": "أوامر الصيانة",
+    "assetsGroup": "حالة الأصول",
+    "openLabel": "مفتوحة",
+    "completedLabel": "منجزة"
   },
   "workOrder": {
     "title": "العنوان",
@@ -67,7 +100,13 @@
     "attachments": "المرفقات",
     "resolutionNotes": "ملاحظات الحل",
     "rejectionReason": "سبب الرفض",
-    "history": "سجل الحالة"
+    "history": "سجل الحالة",
+    "source": "المصدر",
+    "createdAt": "تاريخ الإنشاء",
+    "overdueOnly": "المتأخرة فقط",
+    "overdueBadge": "متأخر",
+    "chooseTechnician": "اختر الفني",
+    "reporter": "المُبلِّغ"
   },
   "asset": {
     "code": "الرمز",
@@ -88,6 +127,66 @@
     "submit": "إرسال البلاغ",
     "submitted": "شكرًا لك! تم إرسال البلاغ بنجاح.",
     "scanTitle": "امسح رمز الأصل",
-    "startingCamera": "جارٍ تشغيل الكاميرا..."
+    "startingCamera": "جارٍ تشغيل الكاميرا...",
+    "assetNotFound": "لم يتم العثور على الأصل."
+  },
+  "pm": {
+    "frequency": "التكرار",
+    "firstRun": "أول تشغيل",
+    "nextRun": "التشغيل القادم",
+    "lastRun": "آخر تشغيل"
+  },
+  "enum": {
+    "status": {
+      "New": "جديد",
+      "Assigned": "مُسند",
+      "InProgress": "قيد التنفيذ",
+      "OnHold": "معلّق",
+      "Completed": "مكتمل",
+      "Closed": "مغلق",
+      "Rejected": "مرفوض",
+      "Cancelled": "ملغى"
+    },
+    "priority": {
+      "Low": "منخفضة",
+      "Medium": "متوسطة",
+      "High": "عالية",
+      "Critical": "حرجة"
+    },
+    "type": {
+      "Corrective": "تصحيحية",
+      "Preventive": "وقائية"
+    },
+    "source": {
+      "PublicQrReport": "بلاغ QR",
+      "InternalApp": "داخلي",
+      "PreventiveSchedule": "جدول وقائي"
+    },
+    "assetStatus": {
+      "Operational": "يعمل",
+      "UnderMaintenance": "تحت الصيانة",
+      "OutOfService": "خارج الخدمة",
+      "Retired": "مُستبعد"
+    },
+    "frequency": {
+      "Daily": "يومي",
+      "Weekly": "أسبوعي",
+      "Monthly": "شهري",
+      "Quarterly": "ربع سنوي",
+      "Yearly": "سنوي"
+    },
+    "role": {
+      "Admin": "مدير النظام",
+      "Supervisor": "مشرف الصيانة",
+      "Technician": "فني صيانة",
+      "Requester": "مقدّم طلب"
+    }
+  },
+  "location": {
+    "floor": "الطابق",
+    "locationsCount": "عدد المواقع"
+  },
+  "site": {
+    "address": "العنوان"
   }
 }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -9,18 +9,33 @@ import { AssetCategoriesService } from '../../core/services/asset-categories.ser
 import { Asset } from '../../core/models/asset.models';
 import { Location, AssetCategory } from '../../core/models/master-data.models';
 import { AuthService } from '../../core/services/auth.service';
+import { assetStatusClass } from '../../shared/ui/badge-classes';
 
 @Component({
   selector: 'app-asset-list',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
-  templateUrl: './asset-list.component.html'
+  templateUrl: './asset-list.component.html',
+  styleUrl: './asset-list.component.scss'
 })
 export class AssetListComponent implements OnInit {
   readonly assets = signal<Asset[]>([]);
   readonly locations = signal<Location[]>([]);
   readonly categories = signal<AssetCategory[]>([]);
   readonly showForm = signal(false);
+  readonly query = signal('');
+  readonly categoryFilter = signal<number | null>(null);
+  readonly statusClass = assetStatusClass;
+
+  readonly filtered = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    const category = this.categoryFilter();
+    return this.assets().filter(
+      (a) =>
+        (category === null || a.assetCategoryId === category) &&
+        (!q || a.name.toLowerCase().includes(q) || a.code.toLowerCase().includes(q))
+    );
+  });
 
   name = '';
   code = '';
@@ -72,18 +87,5 @@ export class AssetListComponent implements OnInit {
         this.showForm.set(false);
         this.load();
       });
-  }
-
-  statusClass(status: string): string {
-    switch (status) {
-      case 'Operational':
-        return 'badge status-ok';
-      case 'UnderMaintenance':
-        return 'badge status-warn';
-      case 'OutOfService':
-        return 'badge status-danger';
-      default:
-        return 'badge';
-    }
   }
 }

@@ -1,6 +1,8 @@
 {
   "app": {
-    "name": "MaintainHub"
+    "name": "MaintainHub",
+    "tagline": "Maintenance & Facilities Management",
+    "rights": "All rights reserved"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -12,14 +14,30 @@
     "pmSchedules": "Preventive Maintenance",
     "notifications": "Notifications",
     "users": "Users",
-    "logout": "Logout"
+    "logout": "Logout",
+    "main": "Main",
+    "operations": "Operations",
+    "setup": "Setup"
   },
   "auth": {
     "login": "Login",
     "email": "Email",
     "password": "Password",
     "signIn": "Sign in",
-    "invalidCredentials": "Invalid email or password."
+    "invalidCredentials": "Invalid email or password.",
+    "welcome": "Welcome back",
+    "subtitle": "Sign in to manage work orders and assets",
+    "emailPlaceholder": "name@company.com",
+    "passwordPlaceholder": "Enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signingIn": "Signing in...",
+    "demoAccounts": "Demo accounts",
+    "heroTitle": "Faster maintenance, assets that keep running",
+    "heroText": "Scan the QR code on any equipment to report a fault in seconds, then track the work order from report to close-out.",
+    "feature1": "Instant fault reports by QR code, no login needed",
+    "feature2": "Assign and track work orders against SLA targets",
+    "feature3": "Preventive schedules that generate work orders automatically"
   },
   "common": {
     "save": "Save",
@@ -32,7 +50,15 @@
     "actions": "Actions",
     "loading": "Loading...",
     "noData": "No data to show.",
-    "confirmDelete": "Are you sure you want to delete this item?"
+    "confirmDelete": "Are you sure you want to delete this item?",
+    "all": "All",
+    "details": "Details",
+    "markAllRead": "Mark all as read",
+    "search": "Search",
+    "total": "Total",
+    "viewAll": "View all",
+    "assetsCount": "Assets",
+    "searchAssets": "Search by name or code..."
   },
   "dashboard": {
     "openWorkOrders": "Open Work Orders",
@@ -43,7 +69,14 @@
     "outOfService": "Out of Service",
     "byStatus": "Work Orders by Status",
     "byPriority": "Open Work Orders by Priority",
-    "trend": "Completed Work Orders (last 6 months)"
+    "trend": "Completed Work Orders (last 6 months)",
+    "title": "Dashboard",
+    "greeting": "Hello, {{name}}",
+    "subtitle": "An overview of maintenance and asset health today",
+    "workOrdersGroup": "Work orders",
+    "assetsGroup": "Asset health",
+    "openLabel": "Open",
+    "completedLabel": "Completed"
   },
   "workOrder": {
     "title": "Title",
@@ -67,7 +100,13 @@
     "attachments": "Attachments",
     "resolutionNotes": "Resolution notes",
     "rejectionReason": "Rejection reason",
-    "history": "Status History"
+    "history": "Status History",
+    "source": "Source",
+    "createdAt": "Created",
+    "overdueOnly": "Overdue only",
+    "overdueBadge": "Overdue",
+    "chooseTechnician": "Choose a technician",
+    "reporter": "Reported by"
   },
   "asset": {
     "code": "Code",
@@ -88,6 +127,66 @@
     "submit": "Submit Report",
     "submitted": "Thank you! Your report has been submitted.",
     "scanTitle": "Scan Asset QR Code",
-    "startingCamera": "Starting camera..."
+    "startingCamera": "Starting camera...",
+    "assetNotFound": "Asset not found."
+  },
+  "pm": {
+    "frequency": "Frequency",
+    "firstRun": "First run",
+    "nextRun": "Next run",
+    "lastRun": "Last run"
+  },
+  "enum": {
+    "status": {
+      "New": "New",
+      "Assigned": "Assigned",
+      "InProgress": "In progress",
+      "OnHold": "On hold",
+      "Completed": "Completed",
+      "Closed": "Closed",
+      "Rejected": "Rejected",
+      "Cancelled": "Cancelled"
+    },
+    "priority": {
+      "Low": "Low",
+      "Medium": "Medium",
+      "High": "High",
+      "Critical": "Critical"
+    },
+    "type": {
+      "Corrective": "Corrective",
+      "Preventive": "Preventive"
+    },
+    "source": {
+      "PublicQrReport": "QR report",
+      "InternalApp": "Internal",
+      "PreventiveSchedule": "PM schedule"
+    },
+    "assetStatus": {
+      "Operational": "Operational",
+      "UnderMaintenance": "Under maintenance",
+      "OutOfService": "Out of service",
+      "Retired": "Retired"
+    },
+    "frequency": {
+      "Daily": "Daily",
+      "Weekly": "Weekly",
+      "Monthly": "Monthly",
+      "Quarterly": "Quarterly",
+      "Yearly": "Yearly"
+    },
+    "role": {
+      "Admin": "Administrator",
+      "Supervisor": "Maintenance supervisor",
+      "Technician": "Technician",
+      "Requester": "Requester"
+    }
+  },
+  "location": {
+    "floor": "Floor",
+    "locationsCount": "Locations"
+  },
+  "site": {
+    "address": "Address"
   }
 }

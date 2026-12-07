@@ -1,0 +1,19 @@
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+
+  i {
+    position: absolute;
+    inset-inline-start: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mh-subtle);
+  }
+
+  input {
+    width: 100%;
+    padding-inline-start: 2.3rem;
+  }
+}

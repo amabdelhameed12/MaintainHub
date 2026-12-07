@@ -8,10 +8,12 @@ import { PmFrequency, PmSchedule } from '../../core/models/misc.models';
 import { Asset } from '../../core/models/asset.models';
 import { WorkOrderPriority } from '../../core/models/work-order.models';
 
+import { UtcPipe } from '../../shared/ui/utc.pipe';
+
 @Component({
   selector: 'app-pm-schedule-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, UtcPipe],
   templateUrl: './pm-schedule-list.component.html'
 })
 export class PmScheduleListComponent implements OnInit {
