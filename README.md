@@ -79,7 +79,7 @@ Swagger UI is available at `/swagger` when running in Development.
 ### Frontend
 
 ```bash
-cd Frontend/maintainhub-ui
+cd Frontend
 npm install
 npm start
 ```
