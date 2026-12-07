@@ -1,0 +1,26 @@
+# .NET
+Backend/**/bin/
+Backend/**/obj/
+Backend/**/*.user
+Backend/**/appsettings.*.local.json
+Backend/**/wwwroot/uploads/
+
+# Angular / Node
+Frontend/**/node_modules/
+Frontend/**/dist/
+Frontend/**/.angular/
+Frontend/**/npm-debug.log*
+
+# IDE
+.vs/
+.vscode/
+*.suo
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+Backend/**/logs/
