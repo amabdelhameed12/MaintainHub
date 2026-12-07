@@ -6,8 +6,8 @@ echo MaintainHub - first-time setup
 echo ===========================================
 
 echo.
-echo [1/5] Installing the dotnet-ef tool (safe to ignore if already installed)...
-dotnet tool install --global dotnet-ef
+echo [1/5] Checking the dotnet-ef tool...
+dotnet tool list --global | findstr /i "dotnet-ef" >nul || dotnet tool install --global dotnet-ef --version 8.*
 
 echo.
 echo [2/5] Restoring backend packages...
@@ -17,8 +17,12 @@ if errorlevel 1 goto :error
 
 echo.
 echo [3/5] Creating the initial database migration...
-dotnet ef migrations add InitialCreate -p src\MaintainHub.Infrastructure -s src\MaintainHub.WebAPI
-if errorlevel 1 goto :error
+if exist "src\MaintainHub.Infrastructure\Migrations" (
+    echo Migration already exists, skipping.
+) else (
+    dotnet ef migrations add InitialCreate -p src\MaintainHub.Infrastructure -s src\MaintainHub.WebAPI
+    if errorlevel 1 goto :error
+)
 
 echo.
 echo [4/5] Creating the database and applying the schema...
