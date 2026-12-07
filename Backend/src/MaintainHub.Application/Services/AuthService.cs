@@ -98,7 +98,7 @@ public class AuthService : IAuthService
         return Result<UserProfileDto>.Success(ToProfile(user));
     }
 
-    private async Task<AuthResponse> IssueTokensAsync(User user, string? ipAddress, CancellationToken ct)
+    private Task<AuthResponse> IssueTokensAsync(User user, string? ipAddress, CancellationToken ct)
     {
         var accessToken = _jwtTokenService.GenerateAccessToken(user);
         var refreshTokenPlain = _jwtTokenService.GenerateRefreshToken();
@@ -111,7 +111,7 @@ public class AuthService : IAuthService
             CreatedByIp = ipAddress
         });
 
-        return new AuthResponse(accessToken.Token, accessToken.ExpiresAtUtc, refreshTokenPlain, ToProfile(user));
+        return Task.FromResult(new AuthResponse(accessToken.Token, accessToken.ExpiresAtUtc, refreshTokenPlain, ToProfile(user)));
     }
 
     private static UserProfileDto ToProfile(User user) =>
