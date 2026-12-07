@@ -1,0 +1,21 @@
+<div class="login-page">
+  <form class="login-card card" (ngSubmit)="submit()">
+    <h2>{{ 'app.name' | translate }}</h2>
+
+    <div class="form-field">
+      <label>{{ 'auth.email' | translate }}</label>
+      <input type="email" name="email" [(ngModel)]="email" required />
+    </div>
+
+    <div class="form-field">
+      <label>{{ 'auth.password' | translate }}</label>
+      <input type="password" name="password" [(ngModel)]="password" required />
+    </div>
+
+    <p class="error-text" *ngIf="errorMessage()">{{ errorMessage()! | translate }}</p>
+
+    <button type="submit" class="submit-btn" [disabled]="submitting()">
+      {{ 'auth.signIn' | translate }}
+    </button>
+  </form>
+</div>

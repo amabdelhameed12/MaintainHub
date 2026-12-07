@@ -1,0 +1,43 @@
+<div *ngIf="summary() as s">
+  <div class="stat-grid">
+    <div class="stat-card card">
+      <span class="stat-value">{{ s.openWorkOrders }}</span>
+      <span class="stat-label">{{ 'dashboard.openWorkOrders' | translate }}</span>
+    </div>
+    <div class="stat-card card overdue">
+      <span class="stat-value">{{ s.overdueWorkOrders }}</span>
+      <span class="stat-label">{{ 'dashboard.overdue' | translate }}</span>
+    </div>
+    <div class="stat-card card">
+      <span class="stat-value">{{ s.completedThisMonth }}</span>
+      <span class="stat-label">{{ 'dashboard.completedThisMonth' | translate }}</span>
+    </div>
+    <div class="stat-card card operational">
+      <span class="stat-value">{{ s.operationalAssets }}</span>
+      <span class="stat-label">{{ 'dashboard.operational' | translate }}</span>
+    </div>
+    <div class="stat-card card">
+      <span class="stat-value">{{ s.underMaintenanceAssets }}</span>
+      <span class="stat-label">{{ 'dashboard.underMaintenance' | translate }}</span>
+    </div>
+    <div class="stat-card card">
+      <span class="stat-value">{{ s.outOfServiceAssets }}</span>
+      <span class="stat-label">{{ 'dashboard.outOfService' | translate }}</span>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="card chart-card">
+      <h3>{{ 'dashboard.byStatus' | translate }}</h3>
+      <canvas baseChart [data]="statusChart" type="doughnut"></canvas>
+    </div>
+    <div class="card chart-card">
+      <h3>{{ 'dashboard.byPriority' | translate }}</h3>
+      <canvas baseChart [data]="priorityChart" type="bar"></canvas>
+    </div>
+    <div class="card chart-card wide">
+      <h3>{{ 'dashboard.trend' | translate }}</h3>
+      <canvas baseChart [data]="trendChart" type="line"></canvas>
+    </div>
+  </div>
+</div>

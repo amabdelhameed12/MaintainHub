@@ -1,0 +1,48 @@
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .stat-label {
+    color: #6b7684;
+    font-size: 0.85rem;
+  }
+
+  &.overdue .stat-value {
+    color: #c0392b;
+  }
+
+  &.operational .stat-value {
+    color: #1e8e3e;
+  }
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.chart-card {
+  min-height: 280px;
+
+  &.wide {
+    grid-column: span 2;
+  }
+
+  h3 {
+    margin-top: 0;
+  }
+}
