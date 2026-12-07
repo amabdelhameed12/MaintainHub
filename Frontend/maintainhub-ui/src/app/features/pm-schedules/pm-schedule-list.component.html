@@ -1,0 +1,67 @@
+<div class="page-header">
+  <h2>{{ 'nav.pmSchedules' | translate }}</h2>
+  <button class="primary-btn" (click)="startAdd()">{{ 'common.add' | translate }}</button>
+</div>
+
+<div class="card form-card" *ngIf="showForm()">
+  <div class="form-field">
+    <label>{{ 'workOrder.title' | translate }}</label>
+    <input [(ngModel)]="title" name="title" />
+  </div>
+  <div class="form-field">
+    <label>{{ 'workOrder.description' | translate }}</label>
+    <input [(ngModel)]="instructions" name="instructions" />
+  </div>
+  <div class="form-field">
+    <label>Frequency</label>
+    <select [(ngModel)]="frequency" name="frequency">
+      <option *ngFor="let f of frequencies" [value]="f">{{ f }}</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label>{{ 'workOrder.priority' | translate }}</label>
+    <select [(ngModel)]="priority" name="priority">
+      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label>{{ 'workOrder.asset' | translate }}</label>
+    <select [(ngModel)]="assetId" name="assetId">
+      <option *ngFor="let asset of assets()" [ngValue]="asset.id">{{ asset.name }}</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label>First run</label>
+    <input type="datetime-local" [(ngModel)]="firstRunAt" name="firstRunAt" />
+  </div>
+  <div class="form-actions">
+    <button class="primary-btn" (click)="save()">{{ 'common.save' | translate }}</button>
+    <button class="secondary-btn" (click)="showForm.set(false)">{{ 'common.cancel' | translate }}</button>
+  </div>
+</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'workOrder.title' | translate }}</th>
+        <th>{{ 'workOrder.asset' | translate }}</th>
+        <th>Frequency</th>
+        <th>Next Run</th>
+        <th>{{ 'common.actions' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of schedules()">
+        <td>{{ s.title }}</td>
+        <td>{{ s.assetName }}</td>
+        <td>{{ s.frequency }}</td>
+        <td>{{ s.nextRunAtUtc | date: 'medium' }}</td>
+        <td><button class="link-btn danger" (click)="remove(s)">{{ 'common.delete' | translate }}</button></td>
+      </tr>
+      <tr *ngIf="schedules().length === 0">
+        <td colspan="5">{{ 'common.noData' | translate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

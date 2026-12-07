@@ -1,0 +1,48 @@
+<div class="page-header">
+  <h2>{{ 'nav.sites' | translate }}</h2>
+  <button class="primary-btn" *ngIf="authService.hasAnyRole('Admin', 'Supervisor')" (click)="startAdd()">
+    {{ 'common.add' | translate }}
+  </button>
+</div>
+
+<div class="card form-card" *ngIf="showForm()">
+  <div class="form-field">
+    <label>{{ 'common.name' | translate }}</label>
+    <input [(ngModel)]="name" name="name" />
+  </div>
+  <div class="form-field">
+    <label>Address</label>
+    <input [(ngModel)]="address" name="address" />
+  </div>
+  <div class="form-actions">
+    <button class="primary-btn" (click)="save()">{{ 'common.save' | translate }}</button>
+    <button class="secondary-btn" (click)="showForm.set(false)">{{ 'common.cancel' | translate }}</button>
+  </div>
+</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'common.name' | translate }}</th>
+        <th>Address</th>
+        <th>Locations</th>
+        <th *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">{{ 'common.actions' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let site of sites()">
+        <td>{{ site.name }}</td>
+        <td>{{ site.address }}</td>
+        <td>{{ site.locationCount }}</td>
+        <td *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">
+          <button class="link-btn" (click)="startEdit(site)">{{ 'common.edit' | translate }}</button>
+          <button class="link-btn danger" (click)="remove(site)">{{ 'common.delete' | translate }}</button>
+        </td>
+      </tr>
+      <tr *ngIf="sites().length === 0">
+        <td colspan="4">{{ 'common.noData' | translate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

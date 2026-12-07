@@ -1,0 +1,42 @@
+<div class="page-header">
+  <h2>{{ 'nav.categories' | translate }}</h2>
+  <button class="primary-btn" *ngIf="authService.hasAnyRole('Admin', 'Supervisor')" (click)="startAdd()">
+    {{ 'common.add' | translate }}
+  </button>
+</div>
+
+<div class="card form-card" *ngIf="showForm()">
+  <div class="form-field">
+    <label>{{ 'common.name' | translate }}</label>
+    <input [(ngModel)]="name" name="name" />
+  </div>
+  <div class="form-actions">
+    <button class="primary-btn" (click)="save()">{{ 'common.save' | translate }}</button>
+    <button class="secondary-btn" (click)="showForm.set(false)">{{ 'common.cancel' | translate }}</button>
+  </div>
+</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'common.name' | translate }}</th>
+        <th>Assets</th>
+        <th *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">{{ 'common.actions' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let category of categories()">
+        <td>{{ category.name }}</td>
+        <td>{{ category.assetCount }}</td>
+        <td *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">
+          <button class="link-btn" (click)="startEdit(category)">{{ 'common.edit' | translate }}</button>
+          <button class="link-btn danger" (click)="remove(category)">{{ 'common.delete' | translate }}</button>
+        </td>
+      </tr>
+      <tr *ngIf="categories().length === 0">
+        <td colspan="3">{{ 'common.noData' | translate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

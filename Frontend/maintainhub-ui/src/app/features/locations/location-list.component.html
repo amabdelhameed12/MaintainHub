@@ -1,0 +1,56 @@
+<div class="page-header">
+  <h2>{{ 'nav.locations' | translate }}</h2>
+  <button class="primary-btn" *ngIf="authService.hasAnyRole('Admin', 'Supervisor')" (click)="startAdd()">
+    {{ 'common.add' | translate }}
+  </button>
+</div>
+
+<div class="card form-card" *ngIf="showForm()">
+  <div class="form-field">
+    <label>{{ 'common.name' | translate }}</label>
+    <input [(ngModel)]="name" name="name" />
+  </div>
+  <div class="form-field">
+    <label>Floor</label>
+    <input [(ngModel)]="floor" name="floor" />
+  </div>
+  <div class="form-field">
+    <label>{{ 'nav.sites' | translate }}</label>
+    <select [(ngModel)]="siteId" name="siteId">
+      <option *ngFor="let site of sites()" [ngValue]="site.id">{{ site.name }}</option>
+    </select>
+  </div>
+  <div class="form-actions">
+    <button class="primary-btn" (click)="save()">{{ 'common.save' | translate }}</button>
+    <button class="secondary-btn" (click)="showForm.set(false)">{{ 'common.cancel' | translate }}</button>
+  </div>
+</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{ 'common.name' | translate }}</th>
+        <th>Floor</th>
+        <th>{{ 'nav.sites' | translate }}</th>
+        <th>Assets</th>
+        <th *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">{{ 'common.actions' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let location of locations()">
+        <td>{{ location.name }}</td>
+        <td>{{ location.floor }}</td>
+        <td>{{ location.siteName }}</td>
+        <td>{{ location.assetCount }}</td>
+        <td *ngIf="authService.hasAnyRole('Admin', 'Supervisor')">
+          <button class="link-btn" (click)="startEdit(location)">{{ 'common.edit' | translate }}</button>
+          <button class="link-btn danger" (click)="remove(location)">{{ 'common.delete' | translate }}</button>
+        </td>
+      </tr>
+      <tr *ngIf="locations().length === 0">
+        <td colspan="5">{{ 'common.noData' | translate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
