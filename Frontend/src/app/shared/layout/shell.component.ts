@@ -22,8 +22,6 @@ interface NavLink {
   styleUrl: './shell.component.scss'
 })
 export class ShellComponent implements OnInit {
-  readonly today = new Date();
-
   readonly navGroups: { labelKey: string; links: NavLink[] }[] = [
     {
       labelKey: 'nav.main',
@@ -67,15 +65,6 @@ export class ShellComponent implements OnInit {
 
   canSee(link: NavLink): boolean {
     return !link.roles || this.authService.hasAnyRole(...link.roles);
-  }
-
-  initials(fullName: string): string {
-    const parts = fullName.trim().split(/\s+/);
-    if (parts.length < 2) return parts[0].slice(0, 2).toUpperCase();
-    const last = parts[parts.length - 1];
-    const lastInitial = last.startsWith('ال') && last.length > 2 ? last[2] : last[0];
-    // A zero-width non-joiner keeps Arabic initials as two separate letters.
-    return (parts[0][0] + '\u200C' + lastInitial).toUpperCase();
   }
 
   switchLanguage(language: string): void {

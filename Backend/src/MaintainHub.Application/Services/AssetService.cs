@@ -34,18 +34,8 @@ public class AssetService : IAssetService
 
     public async Task<Result<List<AssetDto>>> GetAllAsync(int? locationId, int? categoryId, CancellationToken ct = default)
     {
-        var assets = await _assets.FindAsync(a =>
-            (!locationId.HasValue || a.LocationId == locationId.Value) &&
-            (!categoryId.HasValue || a.AssetCategoryId == categoryId.Value), ct);
-
-        var result = new List<AssetDto>();
-        foreach (var asset in assets)
-        {
-            var dto = await ToDtoAsync(asset, ct);
-            if (dto is not null) result.Add(dto);
-        }
-
-        return Result<List<AssetDto>>.Success(result);
+        var assets = await _assets.ListWithDetailsAsync(locationId, categoryId, ct);
+        return Result<List<AssetDto>>.Success(assets.Select(MapWithIncludedRefs).ToList());
     }
 
     public async Task<Result<AssetDto>> GetByIdAsync(int id, CancellationToken ct = default)
@@ -146,22 +136,8 @@ public class AssetService : IAssetService
         if (asset is null)
             return Result<PublicAssetInfoDto>.Failure("Asset not found.");
 
-        var location = await _locations.GetByIdAsync(asset.LocationId, ct);
         return Result<PublicAssetInfoDto>.Success(new PublicAssetInfoDto(
-            asset.Name, asset.Code, location?.Name ?? "", "", asset.Status));
-    }
-
-    private async Task<AssetDto?> ToDtoAsync(Asset asset, CancellationToken ct)
-    {
-        var location = await _locations.GetByIdAsync(asset.LocationId, ct);
-        var category = await _categories.GetByIdAsync(asset.AssetCategoryId, ct);
-        if (location is null || category is null) return null;
-
-        return new AssetDto(
-            asset.Id, asset.Name, asset.Code, asset.Manufacturer, asset.ModelNumber, asset.SerialNumber,
-            asset.PurchaseDate, asset.Status, asset.QrToken,
-            location.Id, location.Name, location.SiteId, location.Site?.Name ?? "",
-            category.Id, category.Name);
+            asset.Name, asset.Code, asset.Location?.Name ?? "", asset.Location?.Site?.Name ?? "", asset.Status));
     }
 
     private static AssetDto MapWithIncludedRefs(Asset asset) => new(

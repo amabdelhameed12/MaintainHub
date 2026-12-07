@@ -58,7 +58,8 @@
     "total": "Total",
     "viewAll": "View all",
     "assetsCount": "Assets",
-    "searchAssets": "Search by name or code..."
+    "searchAssets": "Search by name or code...",
+    "hello": "Hello,"
   },
   "dashboard": {
     "openWorkOrders": "Open Work Orders",

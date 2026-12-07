@@ -1,6 +1,6 @@
 <div class="page-header">
   <div>
-    <h2>{{ 'dashboard.greeting' | translate: { name: firstName() } }}</h2>
+    <h2>{{ 'dashboard.title' | translate }}</h2>
     <p class="page-subtitle">{{ 'dashboard.subtitle' | translate }}</p>
   </div>
   <a routerLink="/work-orders" class="primary-btn"><i class="pi pi-plus"></i>{{ 'workOrder.createWorkOrder' | translate }}</a>
@@ -44,15 +44,6 @@
   </div>
 
   <div class="chart-grid">
-    <div class="card chart-card wide">
-      <div class="card-head">
-        <h3>{{ 'dashboard.trend' | translate }}</h3>
-      </div>
-      <div class="chart-box">
-        <canvas baseChart [data]="trendChart" [options]="trendOptions" type="bar"></canvas>
-      </div>
-    </div>
-
     <div class="card chart-card">
       <div class="card-head">
         <h3>{{ 'dashboard.byStatus' | translate }}</h3>
@@ -93,6 +84,14 @@
           <strong>{{ s.outOfServiceAssets }}</strong>
         </li>
       </ul>
+    </div>
+    <div class="card chart-card wide">
+      <div class="card-head">
+        <h3>{{ 'dashboard.trend' | translate }}</h3>
+      </div>
+      <div class="chart-box">
+        <canvas baseChart [data]="trendChart" [options]="trendOptions" type="bar"></canvas>
+      </div>
     </div>
   </div>
 

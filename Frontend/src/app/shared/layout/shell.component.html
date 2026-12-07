@@ -4,7 +4,6 @@
       <img src="logo-mark.svg" alt="MaintainHub" />
       <span class="brand-text">
         <span class="wordmark">Maintain<b>Hub</b></span>
-        <span class="brand-tagline">{{ 'app.tagline' | translate }}</span>
       </span>
     </a>
 
@@ -21,24 +20,10 @@
       </ng-container>
     </nav>
 
-    <div class="sidebar-user" *ngIf="authService.currentUser() as user">
-      <span class="avatar">{{ initials(user.fullName) }}</span>
-      <span class="who">
-        <span class="name">{{ user.fullName }}</span>
-        <span class="role">{{ ('enum.role.' + user.role) | translate }}</span>
-      </span>
-      <button type="button" class="logout" (click)="logout()" [title]="'nav.logout' | translate">
-        <i class="pi pi-sign-out"></i>
-      </button>
-    </div>
   </aside>
 
   <div class="content-area">
     <header class="topbar">
-      <div class="topbar-title">
-        <span class="date">{{ today | date: 'fullDate' : undefined : languageService.current }}</span>
-      </div>
-
       <div class="topbar-actions">
         <div class="lang-switch">
           <button type="button" [class.active]="languageService.current === 'ar'" (click)="switchLanguage('ar')">ع</button>
@@ -49,6 +34,17 @@
           <i class="pi pi-bell"></i>
           <span class="dot" *ngIf="realtime.unreadCount() > 0">{{ realtime.unreadCount() > 9 ? '9+' : realtime.unreadCount() }}</span>
         </a>
+
+        <div class="user-chip" *ngIf="authService.currentUser() as user">
+          <span class="avatar"><i class="pi pi-user"></i></span>
+          <span class="who">
+            <span class="hello">{{ 'common.hello' | translate }} <b>{{ user.fullName }}</b></span>
+            <span class="role">{{ ('enum.role.' + user.role) | translate }}</span>
+          </span>
+          <button type="button" class="logout" (click)="logout()" [title]="'nav.logout' | translate">
+            <i class="pi pi-sign-out"></i>
+          </button>
+        </div>
       </div>
     </header>
 

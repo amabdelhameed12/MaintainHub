@@ -58,7 +58,8 @@
     "total": "الإجمالي",
     "viewAll": "عرض الكل",
     "assetsCount": "عدد الأصول",
-    "searchAssets": "ابحث بالاسم أو الرمز..."
+    "searchAssets": "ابحث بالاسم أو الرمز...",
+    "hello": "مرحباً،"
   },
   "dashboard": {
     "openWorkOrders": "أوامر الصيانة المفتوحة",
