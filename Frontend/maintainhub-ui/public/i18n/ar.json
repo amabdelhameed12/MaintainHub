@@ -1,0 +1,93 @@
+{
+  "app": {
+    "name": "مينتين هب"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "workOrders": "أوامر الصيانة",
+    "assets": "الأصول",
+    "locations": "المواقع",
+    "sites": "المنشآت",
+    "categories": "التصنيفات",
+    "pmSchedules": "الصيانة الوقائية",
+    "notifications": "الإشعارات",
+    "users": "المستخدمون",
+    "logout": "تسجيل الخروج"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "signIn": "دخول",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+  },
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "name": "الاسم",
+    "status": "الحالة",
+    "actions": "إجراءات",
+    "loading": "جاري التحميل...",
+    "noData": "لا توجد بيانات لعرضها.",
+    "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا العنصر؟"
+  },
+  "dashboard": {
+    "openWorkOrders": "أوامر الصيانة المفتوحة",
+    "overdue": "متأخرة",
+    "completedThisMonth": "المنجزة هذا الشهر",
+    "operational": "تعمل",
+    "underMaintenance": "تحت الصيانة",
+    "outOfService": "خارج الخدمة",
+    "byStatus": "أوامر الصيانة حسب الحالة",
+    "byPriority": "الأوامر المفتوحة حسب الأولوية",
+    "trend": "الأوامر المنجزة (آخر 6 أشهر)"
+  },
+  "workOrder": {
+    "title": "العنوان",
+    "description": "الوصف",
+    "type": "النوع",
+    "priority": "الأولوية",
+    "status": "الحالة",
+    "asset": "الأصل",
+    "assignedTo": "مسند إلى",
+    "dueDate": "تاريخ الاستحقاق",
+    "createWorkOrder": "أمر صيانة جديد",
+    "assign": "إسناد",
+    "start": "بدء",
+    "hold": "تعليق",
+    "complete": "إنهاء",
+    "close": "إغلاق",
+    "reject": "رفض",
+    "cancel": "إلغاء",
+    "comments": "التعليقات",
+    "addComment": "إضافة تعليق",
+    "attachments": "المرفقات",
+    "resolutionNotes": "ملاحظات الحل",
+    "rejectionReason": "سبب الرفض",
+    "history": "سجل الحالة"
+  },
+  "asset": {
+    "code": "الرمز",
+    "manufacturer": "الشركة المصنعة",
+    "model": "الموديل",
+    "serialNumber": "الرقم التسلسلي",
+    "location": "الموقع",
+    "category": "التصنيف",
+    "qrCode": "رمز الاستجابة السريعة",
+    "downloadQr": "تحميل رمز QR"
+  },
+  "public": {
+    "reportTitle": "الإبلاغ عن عطل",
+    "assetInfo": "معلومات الأصل",
+    "yourName": "اسمك",
+    "contact": "رقم الهاتف أو البريد الإلكتروني",
+    "describeIssue": "صف المشكلة",
+    "submit": "إرسال البلاغ",
+    "submitted": "شكرًا لك! تم إرسال البلاغ بنجاح.",
+    "scanTitle": "امسح رمز الأصل",
+    "startingCamera": "جارٍ تشغيل الكاميرا..."
+  }
+}
