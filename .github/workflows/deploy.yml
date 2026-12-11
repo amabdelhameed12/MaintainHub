@@ -1,0 +1,102 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Backend/src/**"
+      - "Frontend/**"
+      - ".github/workflows/deploy.yml"
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  SITE_NAME: site116893
+  SITE_SERVER: site116893.siteasp.net
+
+jobs:
+  deploy:
+    runs-on: windows-2022
+    environment:
+      name: production
+      url: https://maintainhub.runasp.net
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+
+      - name: Build frontend
+        working-directory: Frontend
+        run: |
+          npm ci
+          npx ng build --configuration production
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish API
+        run: dotnet publish Backend/src/MaintainHub.WebAPI -c Release -o publish
+
+      - name: Copy frontend into wwwroot
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path publish/wwwroot | Out-Null
+          Copy-Item -Path Frontend/dist/maintainhub-ui/browser/* -Destination publish/wwwroot -Recurse -Force
+
+      - name: Set production environment variables
+        shell: pwsh
+        env:
+          DB_CONNECTION_STRING: ${{ secrets.DB_CONNECTION_STRING }}
+        run: |
+          $path = "publish/web.config"
+          [xml]$config = Get-Content $path
+          $aspNetCore = $config.SelectSingleNode("//aspNetCore")
+          $vars = $config.CreateElement("environmentVariables")
+
+          $settings = [ordered]@{
+            "ASPNETCORE_ENVIRONMENT"                 = "Production"
+            "ConnectionStrings__DefaultConnection"   = $env:DB_CONNECTION_STRING
+          }
+
+          foreach ($key in $settings.Keys) {
+            $item = $config.CreateElement("environmentVariable")
+            $item.SetAttribute("name", $key)
+            $item.SetAttribute("value", $settings[$key])
+            $vars.AppendChild($item) | Out-Null
+          }
+
+          $aspNetCore.AppendChild($vars) | Out-Null
+          $config.Save((Resolve-Path $path))
+
+      - name: Deploy to MonsterASP (Web Deploy)
+        shell: pwsh
+        env:
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        run: |
+          $msdeploy = "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe"
+          $source = (Resolve-Path publish).Path
+          $dest = "contentPath=$env:SITE_NAME,computerName=https://$($env:SITE_SERVER):8172/msdeploy.axd?site=$env:SITE_NAME,userName=$env:SITE_NAME,password=$env:DEPLOY_PASSWORD,authType=Basic"
+
+          & $msdeploy -verb:sync "-source:contentPath=$source" "-dest:$dest" `
+            -allowUntrusted -enableRule:AppOffline -enableRule:DoNotDeleteRule -retryAttempts:3
+
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          Start-Sleep -Seconds 20
+          $response = Invoke-WebRequest -Uri "https://maintainhub.runasp.net" -UseBasicParsing -TimeoutSec 120
+          Write-Host "Status: $($response.StatusCode)"
