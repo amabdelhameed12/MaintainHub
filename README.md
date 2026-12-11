@@ -2,7 +2,13 @@
 
 > QR-based facility maintenance and work order management system — **.NET 8 + Angular 18 + SQL Server**, built with a DevOps-first mindset.
 
-**Status:** In development (Phase 1 — application MVP)
+[![Deploy](https://github.com/amabdelhameed12/MaintainHub/actions/workflows/deploy.yml/badge.svg)](https://github.com/amabdelhameed12/MaintainHub/actions/workflows/deploy.yml)
+[![Backend CI](https://github.com/amabdelhameed12/MaintainHub/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/amabdelhameed12/MaintainHub/actions/workflows/backend-ci.yml)
+[![Frontend CI](https://github.com/amabdelhameed12/MaintainHub/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/amabdelhameed12/MaintainHub/actions/workflows/frontend-ci.yml)
+
+**Live demo:** https://maintainhub.runasp.net — sign in with one of the [demo accounts](#demo-accounts) (API docs at [/swagger](https://maintainhub.runasp.net/swagger))
+
+**Status:** Phase 1 (application MVP) done and deployed — Phase 2 (Docker, Linux VPS) in progress
 
 Scan the QR code on any asset (AC unit, elevator, printer...) → report the problem → a work order is created, assigned to a technician, tracked in real time and closed with notes and history. Preventive maintenance schedules generate work orders automatically, and a dashboard shows open/overdue jobs and completion trends.
 
@@ -62,6 +68,18 @@ Frontend is Angular 18, standalone components (no NgModules), Signals for state,
 **Backend:** ASP.NET Core Web API (.NET 8), Onion Architecture, EF Core 8 (Code-First), SQL Server, JWT auth + refresh tokens, BCrypt, SignalR, Hangfire, FluentValidation, Serilog, QRCoder
 **Frontend:** Angular 18, PrimeNG 17, ngx-translate (Arabic / English + RTL), ng2-charts (Chart.js), html5-qrcode, @microsoft/signalr
 **DevOps (roadmap):** GitHub Actions, Docker, Docker Compose, Nginx, Linux VPS, Kubernetes, Helm, ArgoCD, Prometheus, Grafana, Terraform
+
+## Deployment
+
+Every push to `main` that touches the app runs the [Deploy workflow](.github/workflows/deploy.yml):
+
+1. Builds the Angular app for production
+2. Publishes the .NET 8 API and copies the Angular build into its `wwwroot`, so one site serves both
+3. Injects the production connection string from GitHub Secrets into `web.config`
+4. Deploys to MonsterASP.NET (Windows / IIS) with Web Deploy, taking the app offline only for the file swap
+5. Runs a quick check against the live site
+
+Migrations and demo data are applied by the API on startup.
 
 ## Getting Started
 
@@ -123,7 +141,8 @@ dotnet test
 
 ## Roadmap
 
-- [ ] Phase 1 — Application MVP (auth, assets, QR reporting, work orders, PM, dashboard)
+- [x] Phase 1 — Application MVP (auth, assets, QR reporting, work orders, PM, dashboard)
+- [x] CI (build + tests) and CD to MonsterASP.NET with GitHub Actions
 - [ ] Phase 2 — Docker, Linux VPS deployment, CI/CD
 - [ ] Phase 3 — Kubernetes, GitOps, observability
 
