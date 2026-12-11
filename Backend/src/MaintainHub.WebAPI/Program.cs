@@ -51,15 +51,13 @@ if (!isTesting)
     await DbSeeder.SeedAsync(context, passwordHasher);
 }
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.UseHttpsRedirection();
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseCors("Default");
 
@@ -80,6 +78,8 @@ if (!isTesting)
 
 app.MapControllers();
 app.MapHub<NotificationsHub>("/hubs/notifications");
+
+app.MapFallbackToFile("index.html");
 
 app.Run();
 
